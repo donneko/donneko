@@ -36,6 +36,8 @@ async function createFixture(t) {
     await symlink(join(project, "node_modules"), join(root, "node_modules"), "dir");
     await rm(join(root, "src/content/blog"), { recursive: true, force: true });
     await mkdir(join(root, "src/content/blog"));
+    await rm(join(root, "src/content/zenn"), { recursive: true, force: true });
+    await mkdir(join(root, "src/content/zenn"));
     return root;
 }
 
@@ -56,17 +58,36 @@ async function addPost(root, id, metadata = {}, body = "## 表示確認\n\n検�
     );
 }
 
-function build(root, ...args) {
+function buildResult(root, args = [], env = {}) {
     const result = spawnSync(
         process.execPath,
-        [join(project, "node_modules/astro/bin/astro.mjs"), "build", "--root", root, ...args],
+        [
+            "--import",
+            join(project, "tests/helpers/mock-zenn-feed.mjs"),
+            join(project, "node_modules/astro/bin/astro.mjs"),
+            "build",
+            "--root",
+            root,
+            ...args,
+        ],
         {
             cwd: root,
             encoding: "utf8",
-            env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },
+            env: {
+                ...process.env,
+                ASTRO_TELEMETRY_DISABLED: "1",
+                ZENN_TEST_FEED: "",
+                ZENN_TEST_FAILURE: "",
+                ...env,
+            },
             timeout: 60_000,
         }
     );
+    return result;
+}
+
+function build(root, ...args) {
+    const result = buildResult(root, args);
     assert.equal(result.status, 0, result.error?.message ?? result.stdout + result.stderr);
 }
 
@@ -238,4 +259,137 @@ test("base付きでもブログが同じ公開パスにリンクする", async (
     assert.match(source, /href="\/example\/blog\/base-sample\/"/);
     assert.match(source, /href="\/example\/blog\/categories\/development\/"/);
     assert.match(source, /href="\/example\/blog\/tags\/Astro\/"/);
+});
+
+async function addZenn(root, id, data) {
+    const frontmatter = Object.entries(data)
+        .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+        .join("\n");
+    await writeFile(
+        join(root, `src/content/zenn/${id}.md`),
+        `---\n${frontmatter}\n---\n\nMANUAL_BODY_DO_NOT_PUBLISH\n`
+    );
+}
+
+test("Zenn RSSとMarkdownを既存一覧へ統合し、優先順位・補完・ページ送り・SEOを保つ", async (t) => {
+    const root = await createFixture(t);
+    const zennUrl = (slug) => `https://zenn.dev/donneko/articles/${slug}`;
+    for (let i = 1; i <= 10; i++) {
+        await addPost(root, `local-${i}`, {
+            pubDate: `2026-01-${String(i).padStart(2, "0")}`,
+            tags: ["Astro"],
+        });
+    }
+    await addZenn(root, "override", {
+        zennUrl: zennUrl("override") + "/?utm_source=manual#heading",
+        title: "手動 <タイトル>",
+        description: "手動の概要",
+        publishedAt: "2026-05-01",
+    });
+    await addZenn(root, "partial", { zennUrl: zennUrl("partial"), title: "手動で部分指定" });
+    await addZenn(root, "manual-only", {
+        zennUrl: zennUrl("manual-only"),
+        title: "RSSだけ & <テキスト>",
+        description: "手動だけの概要",
+        publishedAt: "2026-04-01",
+    });
+    await addZenn(root, "minimal", { zennUrl: zennUrl("minimal") });
+    await addZenn(root, "hidden", { zennUrl: zennUrl("hidden"), draft: true });
+    await addZenn(root, "z-duplicate", {
+        zennUrl: zennUrl("partial") + "/",
+        title: "MANUAL_DUPLICATE_SECRET",
+    });
+
+    const result = buildResult(root, ["--base", "/example"], {
+        ZENN_TEST_FEED: join(project, "tests/fixtures/zenn.xml"),
+    });
+    assert.equal(result.status, 0, result.error?.message ?? result.stdout + result.stderr);
+    const first = await html(root, "blog");
+    const second = await html(root, "blog/2");
+    const expected = ["override", "manual-only", "rss-only", "partial"].map(zennUrl).concat(
+        Array.from({ length: 10 }, (_, i) => `/example/blog/local-${10 - i}/`),
+        zennUrl("minimal")
+    );
+    assert.deepEqual(postLinks(first), expected.slice(0, 10));
+    assert.deepEqual(postLinks(second), expected.slice(10));
+    assert.match(first, /全15件/);
+    assert.match(first, /href="\/example\/blog\/2\/" rel="next"/);
+    assert.match(second, /href="\/example\/blog\/" rel="prev"/);
+    assert.match(first, /手動 &lt;タイトル&gt;/);
+    assert.match(first, /RSSだけ &amp; &lt;テキスト&gt;/);
+    assert.match(first, /手動の概要/);
+    assert.match(first, /2026年5月1日/);
+    assert.match(first, /RSSから補完する概要 &amp; テキスト/);
+    assert.match(first, /2026年3月8日/);
+    assert.match(first, /安全な 概要 &amp; 日本語/);
+    assert.equal((first.match(/掲載先：Zenn/g) ?? []).length, 4);
+    assert.equal((first.match(/Zennで読む →/g) ?? []).length, 4);
+    assert.match(second, /Zennの記事（minimal）/);
+    assert.match(second, /投稿日：未設定/);
+    assert.match(first, /rel="canonical" href="https:\/\/donneko.net\/example\/blog\/"/);
+    assert.match(first, /property="og:url" content="https:\/\/donneko.net\/example\/blog\/"/);
+    assert.equal(postLinks(await html(root, "blog/categories/development")).length, 10);
+    assert.equal(postLinks(await html(root, "blog/tags/Astro")).length, 10);
+    assert.match(await html(root, "blog/local-1"), /class="markdown-body"/);
+    const files = await outputFiles(join(root, "dist"));
+    for (const file of files.filter((path) => /\.(html|xml)$/.test(path))) {
+        const source = await readFile(file, "utf8");
+        assert.doesNotMatch(
+            source,
+            /RSS_OVERRIDE_|RSS_PARTIAL_TITLE|RSS_DUPLICATE|RSS_HIDDEN_SECRET|RSS_BODY_DO_NOT_PUBLISH|RSS_SCRIPT_SECRET|MANUAL_BODY_DO_NOT_PUBLISH|MANUAL_DUPLICATE_SECRET|BOOK_DO_NOT_PUBLISH|INVALID_DATE_DO_NOT_PUBLISH/
+        );
+        if (file.endsWith(".xml"))
+            assert.doesNotMatch(
+                source,
+                /zenn\.dev|\/blog\/(?:override|partial|manual-only|minimal)\//
+            );
+    }
+    for (const slug of [
+        "override",
+        "partial",
+        "rss-only",
+        "manual-only",
+        "minimal",
+        "hidden",
+        "z-duplicate",
+    ]) {
+        await assert.rejects(html(root, `blog/${slug}`), { code: "ENOENT" });
+    }
+});
+
+test("RSS初回取得に失敗しても手動Markdownと既存Blogでビルドを完了する", async (t) => {
+    const root = await createFixture(t);
+    await addPost(root, "local-fallback");
+    await addZenn(root, "fallback", {
+        zennUrl: "https://zenn.dev/donneko/articles/fallback",
+        title: "手動の記事",
+        description: "手動の概要",
+        publishedAt: "2026-02-01",
+    });
+    await addZenn(root, "minimal", { zennUrl: "https://zenn.dev/donneko/articles/minimal" });
+    const result = buildResult(root, [], { ZENN_TEST_FAILURE: "1" });
+    assert.equal(result.status, 0, result.error?.message ?? result.stdout + result.stderr);
+    assert.match(result.stdout + result.stderr, /RSS取得失敗/);
+    const source = await html(root, "blog");
+    assert.match(source, /全3件/);
+    assert.deepEqual(postLinks(source), [
+        "https://zenn.dev/donneko/articles/fallback",
+        "/blog/local-fallback/",
+        "https://zenn.dev/donneko/articles/minimal",
+    ]);
+    assert.match(source, /手動の記事/);
+    assert.match(await html(root, "blog/local-fallback"), /class="markdown-body"/);
+});
+
+test("Content Collectionsは不正なZenn URLと公開日を拒否する", async (t) => {
+    const root = await createFixture(t);
+    for (const data of [
+        { zennUrl: "https://evil.test/donneko/articles/article" },
+        { zennUrl: "https://zenn.dev/donneko/articles/article", publishedAt: "invalid" },
+    ]) {
+        await addZenn(root, "invalid", data);
+        const result = buildResult(root);
+        assert.notEqual(result.status, 0);
+        assert.match(result.stdout + result.stderr, /(?:zennUrl|publishedAt)/);
+    }
 });

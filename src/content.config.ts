@@ -3,6 +3,25 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { blogCategoryIds } from "./data/blog";
 import { workCategoryIds } from "./data/work-categories";
+import { normalizeZennUrl } from "./lib/zenn-url.mjs";
+
+const zenn = defineCollection({
+    loader: glob({ base: "./src/content/zenn", pattern: "*.md" }),
+    schema: z.object({
+        zennUrl: z
+            .string()
+            .trim()
+            .refine(
+                (value) => normalizeZennUrl(value) !== undefined,
+                "Zennのhttps記事URLを指定してください"
+            )
+            .transform((value) => normalizeZennUrl(value)!),
+        title: z.string().trim().min(1).optional(),
+        description: z.string().trim().optional(),
+        publishedAt: z.coerce.date().optional(),
+        draft: z.boolean().default(false),
+    }),
+});
 
 const blog = defineCollection({
     loader: glob({
@@ -134,4 +153,4 @@ const works = defineCollection({
     }),
 });
 
-export const collections = { blog, works };
+export const collections = { blog, works, zenn };

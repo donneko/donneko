@@ -1,9 +1,9 @@
 ---
 import PostMeta from "./PostMeta.astro";
-import { postUrl, type BlogPost } from "../../lib/blog";
+import { postUrl, type BlogListPost } from "../../lib/blog";
 
 interface Props {
-    posts: BlogPost[];
+    posts: BlogListPost[];
 }
 
 const { posts } = Astro.props;
@@ -20,8 +20,11 @@ const { posts } = Astro.props;
                         </h2>
                         <PostMeta post={post} />
                         <p class="post-description">{post.data.description}</p>
-                        <a href={postUrl(post)} aria-label={`${post.data.title}の全文を読む`}>
-                            全文を読む →
+                        <a
+                            href={postUrl(post)}
+                            aria-label={`${post.data.title}の全文を${"zennUrl" in post.data ? "Zennで" : ""}読む`}
+                        >
+                            {"zennUrl" in post.data ? "Zennで読む →" : "全文を読む →"}
                         </a>
                     </article>
                 </li>
