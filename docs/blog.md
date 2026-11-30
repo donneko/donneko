@@ -4,8 +4,8 @@
 記事の追加には [Blogテンプレート](../src/content/_templates/blog.md) をコピーして使ってください。README・テンプレートは公開対象外です。
 
 Astro 7.4.1 / SSG構成でContent Layer API（`glob`、`getCollection`、`render`）を使用しています。
-記事は `src/content/blog/` 直下の `.md` のみです。CMS・DB・認証・投稿APIはありません。
-追加のnpmパッケージは使用していません。Markdownの安全設定には、既存のAstro依存に含まれる `@astrojs/markdown-satteri` を使用します。
+ローカル記事は `src/content/blog/`、Zenn記事の手動メタ情報は `src/content/zenn/` 直下の `.md` で管理します。CMS・DB・認証・投稿APIはありません。
+RSS解析には既存の依存ツリーにある `sax` を直接依存として指定しています。Markdownの安全設定には、既存のAstro依存に含まれる `@astrojs/markdown-satteri` を使用します。
 
 ## 記事を追加する
 
@@ -72,9 +72,9 @@ const message = "サンプル";
 
 現在のサイトにはRSSの生成・配信はありません。
 
-既存設定は `site: "https://donneko.github.io"`、`base` 未指定のルート配信です。既存ページもルート相対リンクを使っています。
+既存設定は `site: "https://donneko.net"`、`base` 未指定のルート配信です。既存ページもルート相対リンクを使っています。
 GitHub Actionsは引き続きNode.js 22で `npm ci` → `npm run build` → `dist/` をGitHub Pagesへ公開します。
-独自ドメイン `donneko.net` への実際のDNS・Pages設定はこのリポジトリだけでは確認できません。実際の公開先が独自ドメインなら、`site` も運用設定に合わせてください。
+独自ドメイン `donneko.net` への実際のDNS・Pages設定はこのリポジトリだけでは確認できません。
 ブログの自動生成リンクは `BASE_URL` に対応していますが、将来サイト全体をサブパスに移す場合は既存ページのルート相対リンクも確認する必要があります。
 
 Worksは制作物紹介、Blogは開発過程・設計・検証・トラブルシューティング、Diaryは既存の外部日記への案内です。
@@ -100,7 +100,62 @@ npm run test:blog
 [Sätteri](https://docs.astro.build/en/reference/markdown-processors/satteri/)、
 [Pagination](https://docs.astro.build/en/guides/routing/#pagination)。
 
-## 今回の変更ファイル
+## Zenn記事の統合
+
+Blogの総合一覧はローカル記事とZenn記事を公開日の新しい順に表示します（1ページ10件）。
+Zenn記事には「掲載先：Zenn」「Zennで読む」を表示し、正規化した元記事URLへ直接リンクします。
+既存の記事詳細・カテゴリ・タグ・Worksの関連記事はローカルBlogのままです。
+Zenn用の本文ページは生成せず、外部記事のURLはサイトマップに追加しません。
+既存のcanonical・OGP・サイトマップ設定は維持しています。
+
+### 手動登録と優先順位
+
+`src/content/_templates/zenn.md` を `src/content/zenn/<管理用ID>.md` へコピーして登録できます。
+必須なのは `zennUrl` だけです。Frontmatterの詳細と記述例は
+[Markdown執筆ガイド](../src/content/README.md#zennのメタ情報) を参照してください。
+
+- 記事URLは `https://zenn.dev/<ユーザー>/articles/<記事ID>` のみ。書籍・スクラップ・外部ドメイン・認証情報付きURLは拒否します。
+- クエリ・フラグメント・末尾スラッシュを除いたURLを識別子に使い、タイトルでは一致判定しません。
+- 同じURLが両方にあれば手動の `title`・`description`・`publishedAt` を優先し、省略した項目だけRSSで補完します。`description: ""` は空文字を優先します。
+- `draft: true` はRSS側の同じ記事も除外します。RSSと手動それぞれの重複も1件にまとめます。
+- 手動同士の重複は管理用ID順の先頭を優先し、いずれかが下書きなら非公開にします。
+- RSSがなくても表示します。タイトル不明時は「Zennの記事（記事ID）」、概要不明時は空欄、日付不明時は「未設定」とし、日付が分かる記事の後へ配置します。
+- 手動Markdownの本文は公開しません。RSSからも全文の `content:encoded` を取り込みません。
+
+### 取得処理と制約
+
+[Zenn公式のユーザー別フィード仕様](https://zenn.dev/zenn/articles/zenn-feed-rss)に従い、
+`https://zenn.dev/donneko/feed` をビルド時に取得します。ブラウザからのRSS取得はありません。
+RSSの配信件数に限りがあるため、古い記事を継続掲載する場合は手動Markdownを登録してください。
+
+- `src/lib/zenn-rss.mjs`：5秒のタイムアウト（本文受信を含む）、2 MiB上限、HTTP・通信・XMLエラーの捕捉。RSSのタイトル・概要・公開日・URLだけを抽出します。
+- `src/lib/zenn-merge.mjs`：取得に依存しない純粋な統合処理。
+- `src/lib/zenn-url.mjs`：Content Collections・RSS・重複判定で共有するURL検証と正規化。
+- `src/lib/zenn.ts`：手動コレクションとRSSを統合し、既存一覧で使う `data.title`・`description`・`pubDate`・`zennUrl` へ変換。
+- `src/lib/blog.ts`：既存ローカル記事との統合・ソート・外部リンクの切り替え。
+
+保存済みデータや永続キャッシュを管理しない条件を優先しています。前回成功データは同一プロセスのメモリ内にだけ保持します。
+別ビルドへ成功データを引き継ぐことはできません。初回取得失敗時はRSS記事を追加せず、手動Markdownと既存Blogでビルドを継続して警告を出します。
+ビルドをまたぐフォールバックには、別途ファイル等への永続保存が必要です。
+
+XMLは既存の依存ツリーにある `sax` を直接依存に追加して解析しています。
+独自のXML正規表現パーサーは作らず、DOCTYPEを拒否し、不正URL・日付不明・タイトルなしのRSS項目は除外します。
+概要のHTMLはタグ・script・styleを除いてテキスト化し、Astroの通常のエスケープ出力で表示します。`set:html` は使いません。
+
+### 検証
+
+```sh
+npm run test:zenn
+npm run test:blog
+npm run test:works
+npm run build
+```
+
+`test:zenn` はRSS解析、URL検証、手動優先・欠損補完、重複排除、下書き、初回失敗・前回成功へのフォールバック、タイムアウト、過大レスポンスを検証します。
+`test:blog` は既存テストに加え、RSS・手動の統合一覧、base付き外部リンク、ページ送り、本文非公開、サイトマップ・canonical・OGP、取得失敗時のビルド、Content Collectionsの入力検証を確認します。
+テスト用ビルドでは専用のNode preloadでZennの通信だけを固定し、実際のネットワークに依存しません。本番の取得処理を切り替える環境変数はありません。
+
+## Blog初期追加時の変更ファイル
 
 既存ファイルの変更：
 

@@ -44,11 +44,24 @@ async function fixture(t) {
 function build(root, ...args) {
     const result = spawnSync(
         process.execPath,
-        [join(project, "node_modules/astro/bin/astro.mjs"), "build", "--root", root, ...args],
+        [
+            "--import",
+            join(project, "tests/helpers/mock-zenn-feed.mjs"),
+            join(project, "node_modules/astro/bin/astro.mjs"),
+            "build",
+            "--root",
+            root,
+            ...args,
+        ],
         {
             cwd: root,
             encoding: "utf8",
-            env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },
+            env: {
+                ...process.env,
+                ASTRO_TELEMETRY_DISABLED: "1",
+                ZENN_TEST_FEED: "",
+                ZENN_TEST_FAILURE: "",
+            },
             timeout: 60_000,
         }
     );

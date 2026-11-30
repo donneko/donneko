@@ -1,6 +1,6 @@
-# Blog・WorksのMarkdown執筆ガイド
+# Blog・Zenn・WorksのMarkdown執筆ガイド
 
-BlogとWorksはMarkdownの先頭にあるYAML Frontmatterでメタ情報を設定します。
+Blog・Zenn・WorksはMarkdownの先頭にあるYAML Frontmatterでメタ情報を設定します。
 型・必須項目・初期値の実装は [`../content.config.ts`](../content.config.ts) が正本です。
 本文の見た目は共通の [`../styles/markdown.css`](../styles/markdown.css) で管理しています。
 
@@ -11,14 +11,17 @@ src/content/
 ├── README.md                 # このガイド：収集・公開の対象外
 ├── _templates/               # コピー元：収集・公開の対象外
 │   ├── blog.md
+│   ├── zenn.md
 │   └── works.md
 ├── blog/
 │   └── my-first-post.md       # Blogの記事
+├── zenn/
+│   └── my-zenn-article.md     # Zenn記事の管理用メタ情報（本文は公開しない）
 └── works/
     └── my-project.md          # Worksの作品
 ```
 
-収集するのは `blog/`・`works/` **それぞれの直下にある `*.md` だけ**です。
+収集するのは `blog/`・`zenn/`・`works/` **それぞれの直下にある `*.md` だけ**です。
 このREADMEと `_templates/` はコレクションの外にあり、`draft` の値に関係なく、記事・作品・一覧やサイトの公開ファイルに含めません。
 公開対象のフォルダへREADMEやテンプレート自体を置いたり、`public/`・`src/pages/` へコピーしたりしないでください。
 
@@ -28,20 +31,22 @@ src/content/
 
 ```sh
 cp src/content/_templates/blog.md src/content/blog/my-first-post.md
+cp src/content/_templates/zenn.md src/content/zenn/my-zenn-article.md
 cp src/content/_templates/works.md src/content/works/my-project.md
 ```
 
-- [Blogテンプレート](_templates/blog.md)・[Worksテンプレート](_templates/works.md) はどちらも `draft: true` です。
+- [Blogテンプレート](_templates/blog.md)・[Zennテンプレート](_templates/zenn.md)・[Worksテンプレート](_templates/works.md) はすべて `draft: true` です。
 - タイトル・概要・カテゴリ・必要なメタ情報・本文を書き換えます。Blogの公開日も必ず確認してください。
 - コメント付きの記述例を使うときは、対応する `gallery: []`・`links: []` などの行を例のブロックに置き換え、同じキーを重複させないでください。
 - `draft: true` の間は、開発時も含めて公開用の一覧・個別ページに表示しません。表示確認時だけローカルで `false` にし、公開前に設定を確認してください。
 - ファイル名は英小文字で始まるkebab-caseです。例：`my-project.md`。数字だけの名前、空白、大文字、アンダースコア、サブディレクトリ、`.mdx` は使用しません。
 - ファイル名から `.md` を除いたものが記事・作品IDとなり、URLは `/blog/my-first-post/`・`/works/my-project/` です。公開後に名前を変えるとURLも変わります。
 - Blogでは `categories.md`・`tags.md`、Worksでは `index.md` は使用できません。
+- Zennのファイル名は管理用です。ローカルの本文ページは生成せず、正規化した `zennUrl` を識別子・リンク先にします。
 
 ## Blogのメタ情報
 
-現在のサイトにはRSSの生成・配信はありません。
+現在のサイトにはRSSの生成・配信はありません。Zenn公式RSSの読み込みはビルド時に行います。
 
 | フィールド    | 型       | 必須 | 省略時     | 用途・注意点                                        |
 | ------------- | -------- | ---- | ---------- | --------------------------------------------------- |
@@ -81,6 +86,36 @@ draft: true
 - タグは大文字小文字を区別します。前後の空白を取り除き、UnicodeのNFCで正規化し、同じ記事内での重複をまとめます。
 - 日本語・`C++`・`C#` も使用できます。`/`・`\`・`%`・制御文字、`.`・`..` は使えません。
 - タグのURLは自動生成します。`#`・`?`・`~` はパス内で衝突しない表記に変換します（例：`C#` → `/blog/tags/C~23~/`）。
+
+## Zennのメタ情報
+
+`src/content/zenn/*.md` は外部記事の管理用です。Markdown本文は表示しません。
+Blogの総合一覧に既存記事と一緒に表示し、タイトルと「Zennで読む」から元記事へ直接移動します。
+Zenn記事は既存のカテゴリ・タグへ自動分類しません。
+
+| フィールド | 型 | 必須 | 省略時 |
+| --- | --- | --- | --- |
+| `zennUrl` | string | 必須 | `https://zenn.dev/<ユーザー>/articles/<記事ID>` 形式のみ許可 |
+| `title` | string | 任意 | RSSのタイトル。取得できなければ「Zennの記事（記事ID）」 |
+| `description` | string | 任意 | RSSの概要。取得できなければ空欄。明示した空文字も優先 |
+| `publishedAt` | date | 任意 | RSSの公開日。取得できなければ「未設定」、一覧の末尾に表示 |
+| `draft` | boolean | 任意 | `false`。`true`なら一致するRSS記事も非表示 |
+
+```yaml
+---
+zennUrl: "https://zenn.dev/donneko/articles/c6813c99c2d321"
+title: "tyoi-server v0.0.7 テンプレート機能の使い方"
+description: "tyoi-serverのテンプレート機能について。"
+publishedAt: 2026-07-13T21:56:10+09:00
+draft: false
+---
+```
+
+- URLのクエリ・フラグメント・末尾スラッシュを除いて重複判定し、手動値を優先します。タイトルでは照合しません。
+- 手動で省略した項目だけをRSSから補完します。古い記事や通信障害時にも表示したい記事は、タイトル・概要・公開日を手動で指定してください。
+- 手動Markdown同士でURLが重複した場合は管理用ID順の先頭を優先し、いずれかが `draft: true` なら非公開にします。通常は1つのURLにつき1ファイルにしてください。
+- 保存ファイル・永続キャッシュはありません。取得失敗時は同じ実行プロセス内の最後の成功結果を使い、それもなければ手動Markdownと既存Blogだけでビルドを継続します。別ビルドの取得結果は引き継ぎません。
+- 取得・統合処理と確認方法は [Blogのガイド](../../docs/blog.md#zenn記事の統合) を参照してください。
 
 ## Worksのメタ情報
 
@@ -223,6 +258,7 @@ const message = "表示例";
 npm run dev
 npm run build
 npm run test:blog
+npm run test:zenn
 npm run test:works
 ```
 

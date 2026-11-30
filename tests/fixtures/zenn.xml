@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>donneko</title>
+        <item>
+            <title><![CDATA[RSSだけ & <テキスト>]]></title>
+            <description><![CDATA[<p>安全な<strong>概要</strong> &amp; &#x65E5;&#26412;語</p><script>RSS_SCRIPT_SECRET</script><img src="x" onerror="alert(1)">]]></description>
+            <link>https://zenn.dev/donneko/articles/rss-only?from=feed#top</link>
+            <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
+            <content:encoded><![CDATA[RSS_BODY_DO_NOT_PUBLISH]]></content:encoded>
+        </item>
+        <item>
+            <title>RSS_DUPLICATE</title>
+            <description>重複した概要</description>
+            <link>https://zenn.dev/donneko/articles/rss-only/</link>
+            <pubDate>Tue, 10 Mar 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title>RSS_OVERRIDE_TITLE</title>
+            <description>RSS_OVERRIDE_DESCRIPTION</description>
+            <link>https://zenn.dev/donneko/articles/override</link>
+            <pubDate>Mon, 09 Mar 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title>RSS_PARTIAL_TITLE</title>
+            <description>RSSから補完する概要 &amp; テキスト</description>
+            <link>https://zenn.dev/donneko/articles/partial</link>
+            <pubDate>Sun, 08 Mar 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title>RSS_HIDDEN_SECRET</title>
+            <link>https://zenn.dev/donneko/articles/hidden</link>
+            <pubDate>Sat, 07 Mar 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title>BOOK_DO_NOT_PUBLISH</title>
+            <link>https://zenn.dev/donneko/books/book</link>
+            <pubDate>Sat, 07 Mar 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title>INVALID_DATE_DO_NOT_PUBLISH</title>
+            <link>https://zenn.dev/donneko/articles/invalid-date</link>
+            <pubDate>invalid</pubDate>
+        </item>
+    </channel>
+</rss>

@@ -10,12 +10,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "test:blog": "node --test tests/blog.test.mjs",
+    "test:zenn": "node --test tests/zenn.test.mjs",
     "test:works": "node --test tests/works.test.mjs",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.1"
+    "astro": "^7.4.1",
+    "sax": "^1.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -2,15 +2,15 @@
 import type { GetStaticPaths, Page } from "astro";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostList from "../../components/blog/PostList.astro";
-import { blogUrl, getPublishedPosts, type BlogPost } from "../../lib/blog";
+import { blogUrl, getBlogListingPosts, type BlogListPost } from "../../lib/blog";
 import TextBox from "../../components/TextBox.astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
-    return paginate(await getPublishedPosts(), { pageSize: 10 });
+    return paginate(await getBlogListingPosts(), { pageSize: 10 });
 }) satisfies GetStaticPaths;
 
 interface Props {
-    page: Page<BlogPost>;
+    page: Page<BlogListPost>;
 }
 
 const { page } = Astro.props;

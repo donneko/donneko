@@ -1,9 +1,9 @@
 ---
 import { blogCategories } from "../../data/blog";
-import { categoryUrl, tagUrl, formatBlogDate, type BlogPost } from "../../lib/blog";
+import { categoryUrl, tagUrl, formatBlogDate, type BlogListPost } from "../../lib/blog";
 
 interface Props {
-    post: BlogPost;
+    post: BlogListPost;
     showUpdated?: boolean;
 }
 
@@ -13,7 +13,13 @@ const { pubDate, updatedDate, category, tags } = post.data;
 
 <div class="post-meta">
     <p>
-        投稿日：<time datetime={pubDate.toISOString()}>{formatBlogDate(pubDate)}</time>
+        投稿日：{
+            pubDate ? (
+                <time datetime={pubDate.toISOString()}>{formatBlogDate(pubDate)}</time>
+            ) : (
+                "未設定"
+            )
+        }
         {
             showUpdated && updatedDate && (
                 <span>
@@ -23,7 +29,14 @@ const { pubDate, updatedDate, category, tags } = post.data;
             )
         }
     </p>
-    <p>カテゴリ：<a href={categoryUrl(category)}>{blogCategories[category].label}</a></p>
+    {"zennUrl" in post.data && <p>掲載先：Zenn</p>}
+    {
+        category && (
+            <p>
+                カテゴリ：<a href={categoryUrl(category)}>{blogCategories[category].label}</a>
+            </p>
+        )
+    }
     {
         tags.length > 0 && (
             <ul class="post-tags" aria-label="タグ">
