@@ -6,8 +6,9 @@ import RLink from "../components/reciprocal-links.astro";
 import Detail from "../components/detail.astro";
 import InfoBox from "../components/info-box.astro";
 import CopyField from "../components/CopyField.astro";
+import type { ReciprocalLinkTable } from "../types/main.type.ts";
 
-import { links } from "../data/links.ts";
+import { links, reciprocalLinks } from "../data/links.ts";
 
 const siteName = "丼猫のウェブサイト";
 const siteURL = new URL("/", Astro.site).href;
@@ -16,6 +17,26 @@ const siteFields = [
     { id: "link-site-name", label: "サイト名", value: siteName },
     { id: "link-site-url", label: "サイトURL", value: siteURL },
     { id: "link-banner-url", label: "バナー画像のURL", value: bannerURL },
+];
+const reciprocalLinksDemo: ReciprocalLinkTable[] = [
+    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../favicon.png" },
+    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../banner.png" },
+    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../banner.png" },
+    {
+        label: "RΛLINE",
+        href: "https://r4line.donneko.net/",
+        image: "https://r4line.donneko.net/src/media/img/logo.png",
+    },
+    {
+        label: "RΛLINE",
+        href: "https://r4line.donneko.net/",
+        image: "https://r4line.donneko.net/src/media/img/logo.png",
+    },
+    {
+        label: "RΛLINE",
+        href: "https://r4line.donneko.net/",
+        image: "https://r4line.donneko.net/src/media/img/logo.png",
+    },
 ];
 const bannerHTML = `<a href="${siteURL}">
   <img src="${bannerURL}" alt="${siteName}" width="200" height="40" style="max-width: 100%; height: auto;">
@@ -121,42 +142,15 @@ requestURL.search = new URLSearchParams({
 
                         <Detail title="相互リンクの見え方">
                             <div class="reciprocal-links-box">
-                                <RLink
-                                    label="丼猫のウェブサイト"
-                                    href="https://www.donneko.net/"
-                                    image="../favicon.png"
-                                />
-                                <RLink
-                                    label="丼猫のウェブサイト"
-                                    href="https://www.donneko.net/"
-                                    image="../banner.png"
-                                />
-                                <RLink
-                                    label="丼猫のウェブサイト"
-                                    href="https://www.donneko.net/"
-                                    image="../banner.png"
-                                />
-                                <RLink
-                                    label="RΛLINE"
-                                    href="https://r4line.donneko.net/"
-                                    image="https://r4line.donneko.net/src/media/img/logo.png"
-                                />
-                                <RLink
-                                    label="RΛLINE"
-                                    href="https://r4line.donneko.net/"
-                                    image="https://r4line.donneko.net/src/media/img/logo.png"
-                                />
-                                <RLink
-                                    label="RΛLINE"
-                                    href="https://r4line.donneko.net/"
-                                    image="https://r4line.donneko.net/src/media/img/logo.png"
-                                />
+                                {reciprocalLinksDemo.map((table) => <RLink {...table} />)}
                             </div>
                         </Detail>
                     </div>
                 </div>
                 <section class="reciprocal-link-section">
-                    <div class="reciprocal-links-box"></div>
+                    <div class="reciprocal-links-box">
+                        {reciprocalLinks.map((table) => <RLink {...table} />)}
+                    </div>
                 </section>
             </Panel>
         </div>

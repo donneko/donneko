@@ -1,4 +1,6 @@
-import type { LinkTable } from "../types/main.type.ts";
+import type { LinkTable, ReciprocalLinkTable } from "../types/main.type.ts";
+
+export const reciprocalLinks: ReciprocalLinkTable[] = [];
 
 export const links: LinkTable[] = [
     {

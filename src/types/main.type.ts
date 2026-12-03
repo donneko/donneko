@@ -7,6 +7,11 @@ export interface Link {
 export interface LinkTable extends Link {
     description: string;
 }
+export interface ReciprocalLinkTable {
+    label: string;
+    href: string;
+    image: string;
+}
 
 export interface ProjectMedia {
     type: "image" | "video";
