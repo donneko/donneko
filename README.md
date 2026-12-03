@@ -11,6 +11,9 @@ I don't understand myself.
 - ITパスポート (2026年 01月)
 - 基本情報技術者試験 (2026年 05月)
 
+
+### other
+[![My 2026 GitHub Wrapped](https://git-wrapped.com/api/github/wrapped-card?username=donneko&theme=0)](https://git-wrapped.com/profiles/donneko)
 <!--
 **donneko/donneko** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
