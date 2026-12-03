@@ -47,7 +47,19 @@ import { links } from "../data/links.ts";
                     </div>
                     <div class="details">
                         <Detail title="このサイトのバナー">
-                            <img src="/banner.png" />
+                            <figure class="site-banner">
+                                <img
+                                    class="site-banner-image"
+                                    src="/banner.png"
+                                    alt="丼猫のウェブサイトのバナー"
+                                    width="200"
+                                    height="40"
+                                />
+                                <figcaption class="site-banner-caption">
+                                    <span>200 × 40 px</span>
+                                    <a href="/banner.png" download="donneko-banner.png">バナーを保存</a>
+                                </figcaption>
+                            </figure>
                         </Detail>
                         <Detail title="相互リンクの見え方">
                             <div class="reciprocal-links-box">
@@ -101,6 +113,28 @@ import { links } from "../data/links.ts";
         display: flex;
         flex-direction: column;
         gap: 1em;
+    }
+    .site-banner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75em;
+        margin: 0;
+        padding: 1em;
+    }
+    .site-banner-image {
+        display: block;
+        width: 200px;
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+    }
+    .site-banner-caption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5em 1em;
+        font-size: 0.9em;
     }
     .reciprocal-link-info {
         padding: 10px;
