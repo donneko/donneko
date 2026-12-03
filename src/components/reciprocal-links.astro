@@ -11,24 +11,25 @@ const { href, image, label } = Astro.props;
 <a href={href} class="reciprocal-link" target="_blank" rel="noreferrer">
     <img src={image} class="reciprocal-link-banner" alt={`${label}のバナー`} />
 
-    <span class="reciprocal-link-name">{label}</span>
-    <span class="reciprocal-link-url">{new URL(href).host}</span>
+    <span class="reciprocal-link-text">
+        <span class="reciprocal-link-name">{label}</span>
+        <span class="reciprocal-link-url">{new URL(href).host}</span>
+    </span>
 </a>
 
 <style>
     .reciprocal-link {
         box-sizing: border-box;
-        display: grid;
-        width: 100%;
-        height: 3em;
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto 1fr;
-        grid-template-areas:
-            "banner name"
-            "banner url";
-        column-gap: 0.5em;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        display: flex;
+        width: auto;
+        min-height: 3em;
+        gap: 0.5em;
+        align-items: center;
         border: 2px #1b2894 solid;
-        padding: 2px;
+        padding: 2px 5px;
         text-decoration: none;
     }
     .reciprocal-link:hover {
@@ -36,20 +37,29 @@ const { href, image, label } = Astro.props;
         border-style: dashed;
     }
     .reciprocal-link-banner {
-        box-sizing: content-box;
-        height: 100%;
-        width: 100%;
+        display: block;
+        flex: 0 1 auto;
+        min-width: 0;
+        width: auto;
+        height: 2em;
+        max-width: 100%;
         object-fit: contain;
-        grid-area: banner;
         image-rendering: pixelated;
     }
+    .reciprocal-link-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .reciprocal-link-name,
+    .reciprocal-link-url {
+        display: block;
+    }
     .reciprocal-link-name {
-        grid-area: name;
         font-size: 1em;
         text-decoration: underline;
     }
     .reciprocal-link-url {
-        grid-area: url;
         font-size: 0.9em;
     }
 </style>

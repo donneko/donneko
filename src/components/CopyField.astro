@@ -1,0 +1,113 @@
+---
+interface Props {
+    id: string;
+    label: string;
+    value: string;
+    multiline?: boolean;
+    rows?: number;
+}
+
+const { id, label, value, multiline = false, rows = 4 } = Astro.props;
+---
+
+<div class="copy-field">
+    <label for={id}>{label}</label>
+    <div class="copy-control">
+        {
+            multiline ? (
+                <textarea id={id} rows={rows} readonly spellcheck="false">{value}</textarea>
+            ) : (
+                <input id={id} type="text" value={value} readonly spellcheck="false" />
+            )
+        }
+        <button type="button" data-copy-target={id} aria-label={`${label}をコピー`} hidden>
+            コピー
+        </button>
+    </div>
+    <p class="copy-feedback" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-target]").forEach((button) => {
+        const field = document.getElementById(button.dataset.copyTarget ?? "");
+        const feedback = button.closest(".copy-field")?.querySelector(".copy-feedback");
+        if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || !feedback) {
+            return;
+        }
+
+        button.hidden = false;
+        button.addEventListener("click", async () => {
+            button.disabled = true;
+            feedback.textContent = "";
+            try {
+                await navigator.clipboard.writeText(field.value);
+                feedback.textContent = "コピーしました。";
+            } catch {
+                field.focus();
+                field.select();
+                feedback.textContent = "選択した内容を手動でコピーしてください。";
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+</script>
+
+<style>
+    .copy-field {
+        min-width: 0;
+    }
+    label {
+        display: block;
+        margin-bottom: 0.35em;
+        font-weight: bold;
+    }
+    .copy-control {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.5em;
+    }
+    input,
+    textarea {
+        flex: 1 1 15em;
+        min-width: 0;
+        width: 100%;
+        padding: 0.5em;
+        border: 2px inset #b0b0b0;
+        border-radius: 0;
+        background: #f4f6ff;
+        color: #101010;
+        font: inherit;
+        line-height: 1.5;
+    }
+    textarea {
+        font-family: monospace;
+        resize: vertical;
+        overflow-wrap: anywhere;
+    }
+    button {
+        padding: 0.5em 0.75em;
+        border: 3px outset #717171;
+        border-radius: 0;
+        background: #e0e0e0;
+        color: #101010;
+        font: inherit;
+        line-height: 1.5;
+        cursor: pointer;
+    }
+    button:active {
+        border-style: inset;
+    }
+    input:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+        outline: 2px solid #ff7a00;
+        outline-offset: 2px;
+    }
+    .copy-feedback {
+        min-height: 1.5em;
+        margin: 0.25em 0 0;
+        font-size: 0.85em;
+    }
+</style>
