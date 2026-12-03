@@ -5,8 +5,27 @@ import ALink from "../components/link.astro";
 import RLink from "../components/reciprocal-links.astro";
 import Detail from "../components/detail.astro";
 import InfoBox from "../components/info-box.astro";
+import CopyField from "../components/CopyField.astro";
 
 import { links } from "../data/links.ts";
+
+const siteName = "丼猫のウェブサイト";
+const siteURL = new URL("/", Astro.site).href;
+const bannerURL = new URL("/banner.png", Astro.site).href;
+const siteFields = [
+    { id: "link-site-name", label: "サイト名", value: siteName },
+    { id: "link-site-url", label: "サイトURL", value: siteURL },
+    { id: "link-banner-url", label: "バナー画像のURL", value: bannerURL },
+];
+const bannerHTML = `<a href="${siteURL}">
+  <img src="${bannerURL}" alt="${siteName}" width="200" height="40" style="max-width: 100%; height: auto;">
+</a>`;
+const textHTML = `<a href="${siteURL}">${siteName}</a>`;
+const requestURL = new URL("https://x.com/messages/compose");
+requestURL.search = new URLSearchParams({
+    recipient_id: "1353236043353313282",
+    text: "相互リンクを希望します。\n\nサイト名：\nサイトURL：\nバナー画像のURL（ある場合）：",
+}).toString();
 ---
 
 <Layout title="リンクたち" description="サイト内ページと外部プロフィールへのリンク集・相互リンク。">
@@ -33,34 +52,73 @@ import { links } from "../data/links.ts";
             <Panel title="相互リンク" heading="h2">
                 <div class="reciprocal-link-info">
                     <InfoBox type="info">
-                        <p class="reciprocal-info-header">相互リンク募集中</p>
+                        <h3 class="reciprocal-info-header">相互リンク募集中</h3>
                         <p class="reciprocal-info-text">ツイッターのDMにて募集しています。</p>
                     </InfoBox>
                     <div class="link-box">
-                        <a
-                            class="link-text"
-                            rel="noreferrer"
-                            target="_blank"
-                            href="https://x.com/messages/compose?recipient_id=1353236043353313282&text=%E7%9B%B8%E4%BA%92%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%97%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B%EF%BC%9F%0A%0A%E3%82%B5%E3%82%A4%E3%83%88%E5%90%8D%E3%80%80%E3%80%80%E3%80%80%EF%BC%9A%EF%BC%88%E4%BE%8B%EF%BC%9A%E4%B8%BC%E7%8C%AB%E3%81%AE%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%89%0AURL%E3%80%80%E3%80%80%E3%80%80%E3%80%80%E3%80%80%EF%BC%9A%EF%BC%88%E4%BE%8B%EF%BC%9Ahttps%3A%2F%2Fdonneko.net%2F%EF%BC%89%0A%E3%83%90%E3%83%8A%E3%83%BC%E3%81%AEURL%E3%80%80%EF%BC%9A%EF%BC%88%E4%BE%8B%EF%BC%9Ahttps%3A%2F%2Fdonneko.net%2Fimg%2Fbanner.png%EF%BC%89"
-                            >DMを送る</a
+                        <a class="link-text" rel="noreferrer" target="_blank" href={requestURL.href}
+                            >DMで申し込む</a
                         >
                     </div>
+
                     <div class="details">
-                        <Detail title="このサイトのバナー">
-                            <figure class="site-banner">
-                                <img
-                                    class="site-banner-image"
-                                    src="/banner.png"
-                                    alt="丼猫のウェブサイトのバナー"
-                                    width="200"
-                                    height="40"
-                                />
-                                <figcaption class="site-banner-caption">
-                                    <span>200 × 40 px</span>
-                                    <a href="/banner.png" download="donneko-banner.png">バナーを保存</a>
-                                </figcaption>
-                            </figure>
+                        <Detail title="このサイトへのリンク">
+                            <section class="link-section" aria-labelledby="site-link-heading">
+                                <h3 id="site-link-heading">このサイトへのリンク</h3>
+                                <p>
+                                    リンクに使う情報をコピーできます。バナーは保存して使うこともできます。
+                                </p>
+                                <div class="link-materials">
+                                    <figure class="site-banner">
+                                        <img
+                                            class="site-banner-image"
+                                            src="/banner.png"
+                                            alt={`${siteName}のバナー`}
+                                            width="200"
+                                            height="40"
+                                        />
+                                        <figcaption class="site-banner-caption">
+                                            <span>200 × 40 px</span>
+                                            <a href="/banner.png" download="donneko-banner.png"
+                                                >バナーを保存</a
+                                            >
+                                        </figcaption>
+                                    </figure>
+                                    <div class="site-link-fields">
+                                        {siteFields.map((field) => <CopyField {...field} />)}
+                                    </div>
+                                </div>
+                            </section>
                         </Detail>
+                        <Detail title="貼り付け用HTML">
+                            <section class="link-section" aria-labelledby="link-html-heading">
+                                <h3 id="link-html-heading">貼り付け用HTML</h3>
+                                <div class="link-code-fields">
+                                    <CopyField
+                                        id="link-banner-html"
+                                        label="バナー付き"
+                                        value={bannerHTML}
+                                        multiline
+                                    />
+                                    <img
+                                        src={bannerURL}
+                                        alt={siteName}
+                                        width="200"
+                                        height="40"
+                                        style="max-width: 100%; height: auto;"
+                                    />
+                                    <CopyField
+                                        id="link-text-html"
+                                        label="文字のみ"
+                                        value={textHTML}
+                                        multiline
+                                        rows={2}
+                                    />
+                                    <a href={siteURL}>{siteName}</a>
+                                </div>
+                            </section>
+                        </Detail>
+
                         <Detail title="相互リンクの見え方">
                             <div class="reciprocal-links-box">
                                 <RLink
@@ -97,8 +155,9 @@ import { links } from "../data/links.ts";
                         </Detail>
                     </div>
                 </div>
-
-                <div class="reciprocal-links-box"></div>
+                <section class="reciprocal-link-section">
+                    <div class="reciprocal-links-box"></div>
+                </section>
             </Panel>
         </div>
     </div>
@@ -120,7 +179,8 @@ import { links } from "../data/links.ts";
         align-items: center;
         gap: 0.75em;
         margin: 0;
-        padding: 1em;
+        flex: 0 1 200px;
+        min-width: 0;
     }
     .site-banner-image {
         display: block;
@@ -137,9 +197,38 @@ import { links } from "../data/links.ts";
         font-size: 0.9em;
     }
     .reciprocal-link-info {
+        padding: clamp(10px, 3vw, 24px);
+    }
+    .reciprocal-link-section {
+        padding-top: 20px;
+        border-top: 1px #000 solid;
+    }
+    .link-section {
         padding: 10px;
-        padding-bottom: 20px;
-        border-bottom: 1px #000 solid;
+    }
+    .link-section h3 {
+        margin: 0 0 0.5em;
+        color: #141e6b;
+        font-size: 1.1em;
+    }
+    .link-section > p {
+        margin: 0 0 1em;
+        line-height: 1.6;
+    }
+    .link-materials {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 1.5em;
+    }
+    .site-link-fields {
+        flex: 1 1 20em;
+        min-width: 0;
+    }
+    .link-code-fields {
+        display: grid;
+        gap: 0.75em;
+        min-width: 0;
     }
     .reciprocal-links-box {
         display: flex;
@@ -168,6 +257,7 @@ import { links } from "../data/links.ts";
         padding: 0.2em 1em;
         background-color: #e0e0e0;
         border: 3px outset #717171;
+        line-height: 1.5;
     }
 
     .link-text::after {
