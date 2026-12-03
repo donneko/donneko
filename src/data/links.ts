@@ -1,6 +1,12 @@
 import type { LinkTable, ReciprocalLinkTable } from "../types/main.type.ts";
 
-export const reciprocalLinks: ReciprocalLinkTable[] = [];
+export const reciprocalLinks: ReciprocalLinkTable[] = [
+    {
+        label: "まろん｡のポートフォリオ",
+        href: "https://montblank.fun",
+        image: "https://montblank.fun/icon.png",
+    },
+];
 
 export const links: LinkTable[] = [
     {
