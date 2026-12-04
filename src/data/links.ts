@@ -6,6 +6,11 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://montblank.fun",
         image: "https://montblank.fun/banners/normal.png",
     },
+    {
+        label: "kbst0721",
+        href: "https://kbst0721.github.io/",
+        image: "https://kbst0721.github.io/images/banner.jpg",
+    },
 ];
 
 export const links: LinkTable[] = [
