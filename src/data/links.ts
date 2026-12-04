@@ -4,7 +4,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "まろん｡のポートフォリオ",
         href: "https://montblank.fun",
-        image: "https://montblank.fun/icon.png",
+        image: "https://montblank.fun/banners/normal.png",
     },
 ];
 
@@ -41,7 +41,7 @@ export const links: LinkTable[] = [
     },
     {
         href: "https://twitter.com/donneko_",
-        label: "ツイッター",
+        label: "Twitter",
         external: true,
         description: "つぶやいたりするところ",
     },

@@ -9,7 +9,7 @@ const { href, image, label } = Astro.props;
 ---
 
 <a href={href} class="reciprocal-link" target="_blank" rel="noreferrer">
-    <img src={image} class="reciprocal-link-banner" alt={`${label}のバナー`} />
+    <img src={image} class="reciprocal-link-banner" alt={label} />
 
     <span class="reciprocal-link-text">
         <span class="reciprocal-link-name">{label}</span>
@@ -41,7 +41,8 @@ const { href, image, label } = Astro.props;
         flex: 0 1 auto;
         min-width: 0;
         width: auto;
-        height: 2em;
+        height: auto;
+        max-height: 100%;
         max-width: 100%;
         object-fit: contain;
         image-rendering: pixelated;
@@ -61,5 +62,15 @@ const { href, image, label } = Astro.props;
     }
     .reciprocal-link-url {
         font-size: 0.9em;
+    }
+    @media (max-width: 700px) {
+        .reciprocal-link {
+            flex-direction: column;
+            align-items: baseline;
+            padding: 3px;
+        }
+        .reciprocal-link-banner {
+            width: 100%;
+        }
     }
 </style>
