@@ -11,6 +11,11 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://kbst0721.github.io/",
         image: "https://kbst0721.github.io/images/banner.jpg",
     },
+    {
+        label: "風止渚のホームページ",
+        href: "https://kzng.f5.si/",
+        image: "https://kzng.f5.si/Banner.png",
+    },
 ];
 
 export const links: LinkTable[] = [
