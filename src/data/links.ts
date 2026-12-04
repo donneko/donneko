@@ -41,7 +41,7 @@ export const links: LinkTable[] = [
     },
     {
         href: "https://twitter.com/donneko_",
-        label: "ツイッター",
+        label: "Twitter",
         external: true,
         description: "つぶやいたりするところ",
     },
