@@ -105,6 +105,21 @@ requestURL.search = new URLSearchParams({
                                             >
                                         </figcaption>
                                     </figure>
+                                    <figure class="site-banner">
+                                        <img
+                                            class="site-banner-image"
+                                            src="/icon.png"
+                                            alt={`${siteName}のバナー`}
+                                            width="256"
+                                            height="256"
+                                        />
+                                        <figcaption class="site-banner-caption">
+                                            <span>256 × 256 px</span>
+                                            <a href="/banner.png" download="donneko-banner.png"
+                                                >バナーを保存</a
+                                            >
+                                        </figcaption>
+                                    </figure>
                                     <div class="site-link-fields">
                                         {siteFields.map((field) => <CopyField {...field} />)}
                                     </div>
