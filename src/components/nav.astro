@@ -9,26 +9,40 @@ const links = [
 ];
 ---
 
-<nav class="navigation" aria-label="メインメニュー">
-    <p class="navigation-note">Welcome to my homepage!</p>
-    <ul>
-        {
-            links.map(({ href, label, color }) => {
-                const current = href === "/" ? pathname === href : pathname.startsWith(href);
-                return (
-                    <li>
-                        <span class="marker" style={`--marker-color: ${color}`} aria-hidden="true">
-                            ■
-                        </span>
-                        <a href={href} aria-current={current ? "page" : undefined}>
-                            {label}
-                        </a>
-                    </li>
-                );
-            })
-        }
-    </ul>
-</nav>
+<div class="navigation">
+    <nav class="navigation-link" aria-label="メインメニュー">
+        <p class="navigation-note">Welcome to my homepage!</p>
+
+        <ul>
+            {
+                links.map(({ href, label, color }) => {
+                    const current = href === "/" ? pathname === href : pathname.startsWith(href);
+                    return (
+                        <li>
+                            <span
+                                class="marker"
+                                style={`--marker-color: ${color}`}
+                                aria-hidden="true"
+                            >
+                                ■
+                            </span>
+                            <a href={href} aria-current={current ? "page" : undefined}>
+                                {label}
+                            </a>
+                        </li>
+                    );
+                })
+            }
+        </ul>
+    </nav>
+    <div class="navigation-other">
+        <img
+            class="navigation-counter"
+            src="https://count.getloli.com/@site-donneko.net?theme=booru-jaypee&padding=4&offset=-20&align=top&scale=1.0&pixelated=1&darkmode=0&prefix=0"
+            alt="site-donneko.net"
+        />
+    </div>
+</div>
 
 <style>
     .navigation {
@@ -41,6 +55,11 @@ const links = [
         padding: 28px 16px;
         border-right: 5px ridge #777;
         background: #afcfff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .navigation-link {
     }
     .navigation ul {
         display: flex;
@@ -69,7 +88,12 @@ const links = [
         font-size: 12px;
         text-align: center;
     }
-
+    .navigation-other {
+        width: 100%;
+    }
+    .navigation-counter {
+        width: 100%;
+    }
     @media (max-width: 700px) {
         .navigation {
             position: relative;

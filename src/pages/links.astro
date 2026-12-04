@@ -13,10 +13,13 @@ import { links, reciprocalLinks } from "../data/links.ts";
 const siteName = "丼猫のウェブサイト";
 const siteURL = new URL("/", Astro.site).href;
 const bannerURL = new URL("/banner.png", Astro.site).href;
+const iconURL = new URL("/icon.png", Astro.site).href;
+
 const siteFields = [
     { id: "link-site-name", label: "サイト名", value: siteName },
     { id: "link-site-url", label: "サイトURL", value: siteURL },
     { id: "link-banner-url", label: "バナー画像のURL", value: bannerURL },
+    { id: "link-icon-url", label: "アイコン画像のURL", value: iconURL },
 ];
 const reciprocalLinksDemo: ReciprocalLinkTable[] = [
     { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../favicon.png" },
@@ -90,36 +93,39 @@ requestURL.search = new URLSearchParams({
                                     リンクに使う情報をコピーできます。バナーは保存して使うこともできます。
                                 </p>
                                 <div class="link-materials">
-                                    <figure class="site-banner">
-                                        <img
-                                            class="site-banner-image"
-                                            src="/banner.png"
-                                            alt={`${siteName}のバナー`}
-                                            width="200"
-                                            height="40"
-                                        />
-                                        <figcaption class="site-banner-caption">
-                                            <span>200 × 40 px</span>
-                                            <a href="/banner.png" download="donneko-banner.png"
-                                                >バナーを保存</a
-                                            >
-                                        </figcaption>
-                                    </figure>
-                                    <figure class="site-banner">
-                                        <img
-                                            class="site-banner-image"
-                                            src="/icon.png"
-                                            alt={`${siteName}のバナー`}
-                                            width="256"
-                                            height="256"
-                                        />
-                                        <figcaption class="site-banner-caption">
-                                            <span>256 × 256 px</span>
-                                            <a href="/banner.png" download="donneko-banner.png"
-                                                >バナーを保存</a
-                                            >
-                                        </figcaption>
-                                    </figure>
+                                    <div class="link-preview">
+                                        <figure class="site-banner">
+                                            <img
+                                                class="site-banner-image"
+                                                src="/banner.png"
+                                                alt={`${siteName}のバナー`}
+                                                width="200"
+                                                height="40"
+                                            />
+                                            <figcaption class="site-banner-caption">
+                                                <span>200 × 40 px</span>
+                                                <a href="/banner.png" download="donneko-banner.png"
+                                                    >バナーを保存</a
+                                                >
+                                            </figcaption>
+                                        </figure>
+                                        <figure class="site-banner">
+                                            <img
+                                                class="site-banner-image"
+                                                src="/icon.png"
+                                                alt={`${siteName}のアイコン`}
+                                                width="256"
+                                                height="256"
+                                            />
+                                            <figcaption class="site-banner-caption">
+                                                <span>256 × 256 px</span>
+                                                <a href="/banner.png" download="donneko-banner.png"
+                                                    >アイコンを保存</a
+                                                >
+                                            </figcaption>
+                                        </figure>
+                                    </div>
+
                                     <div class="site-link-fields">
                                         {siteFields.map((field) => <CopyField {...field} />)}
                                     </div>
@@ -188,7 +194,6 @@ requestURL.search = new URLSearchParams({
         align-items: center;
         gap: 0.75em;
         margin: 0;
-        flex: 0 1 200px;
         min-width: 0;
     }
     .site-banner-image {
@@ -229,6 +234,15 @@ requestURL.search = new URLSearchParams({
         flex-wrap: wrap;
         align-items: flex-start;
         gap: 1.5em;
+    }
+    .link-preview {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5em;
+        width: 100%;
+        align-items: center;
     }
     .site-link-fields {
         flex: 1 1 20em;
