@@ -56,6 +56,11 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://sushisite.neocities.org",
         image: "https://sushisite.neocities.org/banner.png",
     },
+    {
+        label: "雨音とき (amanetoki.com)",
+        href: "https://amanetoki.com/",
+        image: "https://cdn.amanetoki.com/avatar/me.png",
+    },
 ];
 
 export const links: LinkTable[] = [
