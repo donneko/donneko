@@ -169,6 +169,7 @@ requestURL.search = new URLSearchParams({
                     </div>
                 </div>
                 <section class="reciprocal-link-section">
+                    <h3 id="reciprocal-link">相互リンクのサイト</h3>
                     <div class="reciprocal-links-box">
                         {reciprocalLinks.map((table) => <RLink {...table} />)}
                     </div>
@@ -209,6 +210,9 @@ requestURL.search = new URLSearchParams({
         justify-content: center;
         gap: 0.5em 1em;
         font-size: 0.9em;
+    }
+    #reciprocal-link {
+        padding: 0 10px;
     }
     .reciprocal-link-info {
         padding: clamp(10px, 3vw, 24px);
