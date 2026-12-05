@@ -29,7 +29,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "Pikuaoのホームページ",
         href: "https://pikuao1120.202609-start.workers.dev/",
-        image: "",
+        image: "/reciprocal-links/pikuao-icon.jpg",
     },
 ];
 
