@@ -61,6 +61,36 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://amanetoki.com/",
         image: "https://cdn.amanetoki.com/avatar/me.png",
     },
+    {
+        label: "うまいだんご",
+        href: "https://umaii.f5.si/",
+        image: "https://umaii.f5.si/img/banner.png",
+    },
+    {
+        label: "松下マツノキ / Matsunoki",
+        href: "https://matsunoki.f5.si/",
+        image: "https://raw.githubusercontent.com/Matsunokiura/matsunokiura.github.io/refs/heads/main/%E6%9D%BE%E4%B8%8B%E3%83%9E%E3%83%84%E3%83%8E%E3%82%AD.png",
+    },
+    {
+        label: "トラマトのホームページ",
+        href: "https://toramutton.me",
+        image: "https://toramutton.me/icon.png",
+    },
+    {
+        label: "さかなのサイト",
+        href: "https://techfish.dev/",
+        image: "https://cdn.sakana11.org/banner.jpg",
+    },
+    {
+        label: "Jüw's Portfolio",
+        href: "https://juw.pages.dev/",
+        image: "",
+    },
+    {
+        label: "rk0exn's homepage",
+        href: "https://n0xa.f5.si/",
+        image: "",
+    },
 ];
 
 export const links: LinkTable[] = [
