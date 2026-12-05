@@ -16,6 +16,21 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://kzng.f5.si/",
         image: "https://kzng.f5.si/Banner.png",
     },
+    {
+        label: "XPのホームページ",
+        href: "https://xp-zultra.github.io/",
+        image: "/reciprocal-links/xp-banner.jpg",
+    },
+    {
+        label: "或いは夜 - AruihaYoru | ポータルページ",
+        href: "https://yoru.is-a.tokyo/",
+        image: "https://yoru.is-a.tokyo/banner.png",
+    },
+    {
+        label: "Pikuaoのホームページ",
+        href: "https://pikuao1120.202609-start.workers.dev/",
+        image: "",
+    },
 ];
 
 export const links: LinkTable[] = [
