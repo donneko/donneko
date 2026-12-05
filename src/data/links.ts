@@ -31,6 +31,16 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://pikuao1120.202609-start.workers.dev/",
         image: "/reciprocal-links/pikuao-icon.jpg",
     },
+    {
+        label: "Welcome! | ちくにざき",
+        href: "https://157.f5.si/",
+        image: "https://157.f5.si/images/banners/banner-1.png",
+    },
+    {
+        label: "yonu.work",
+        href: "https://yonu.work/",
+        image: "https://yonu.work/favicon.png",
+    },
 ];
 
 export const links: LinkTable[] = [
