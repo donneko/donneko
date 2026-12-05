@@ -96,6 +96,11 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://kinoemon.com/",
         image: "https://kinoemon.com/icon.webp",
     },
+    {
+        label: "TMKSoft.net",
+        href: "https://tmksoft.net/",
+        image: "/reciprocal-links/tmksoft-banner.png",
+    },
 ];
 
 export const links: LinkTable[] = [
