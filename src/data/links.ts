@@ -41,6 +41,21 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://yonu.work/",
         image: "https://yonu.work/favicon.png",
     },
+    {
+        label: "Yanagi's HP",
+        href: "https://yana-lp.f5.si/",
+        image: "",
+    },
+    {
+        label: "ココリーネの趣味部屋 - PCと野獣と。",
+        href: "https://koko2rine.com/",
+        image: "",
+    },
+    {
+        label: "すしさいと",
+        href: "https://sushisite.neocities.org",
+        image: "https://sushisite.neocities.org/banner.png",
+    },
 ];
 
 export const links: LinkTable[] = [
