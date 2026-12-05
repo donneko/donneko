@@ -91,6 +91,11 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://n0xa.f5.si/",
         image: "",
     },
+    {
+        label: "キノえもん。のホームページ",
+        href: "https://kinoemon.com/",
+        image: "https://kinoemon.com/icon.webp",
+    },
 ];
 
 export const links: LinkTable[] = [
