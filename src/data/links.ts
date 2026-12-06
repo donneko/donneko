@@ -49,7 +49,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "ココリーネの趣味部屋 - PCと野獣と。",
         href: "https://koko2rine.com/",
-        image: "",
+        image: "https://koko2rine.com/image/logo/banner.webp",
     },
     {
         label: "すしさいと",
