@@ -109,7 +109,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "ホーム｜どらさいと",
         href: "https://natamoko.jp/",
-        image: "",
+        image: "/reciprocal-links/natamoko-icon.png",
     },
     {
         label: "生乾き さんのホームページ",
