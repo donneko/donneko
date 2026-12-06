@@ -104,7 +104,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "ActiveTK. - ActiveTK.jp",
         href: "https://profile.activetk.jp",
-        image: "",
+        image: "https://profile.activetk.jp/avatar.png",
     },
     {
         label: "ホーム｜どらさいと",
