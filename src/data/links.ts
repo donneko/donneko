@@ -101,6 +101,56 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://tmksoft.net/",
         image: "/reciprocal-links/tmksoft-banner.png",
     },
+    {
+        label: "ActiveTK. - ActiveTK.jp",
+        href: "https://profile.activetk.jp",
+        image: "",
+    },
+    {
+        label: "ホーム｜どらさいと",
+        href: "https://natamoko.jp/",
+        image: "",
+    },
+    {
+        label: "生乾き さんのホームページ",
+        href: "http://negi714.linkpc.net/",
+        image: "",
+    },
+    {
+        label: "ATSERVER",
+        href: "https://atserver186.jp/",
+        image: "",
+    },
+    {
+        label: "きつね.jp - さーふぉっくすの巣",
+        href: "https://xn--w8j3b1a.jp/",
+        image: "/reciprocal-links/surfox-banner.png",
+    },
+    {
+        label: "Shion SHIMADA",
+        href: "https://salis.moe/",
+        image: "https://salis.moe/banners/salis-moe-200x40.gif",
+    },
+    {
+        label: "kotosan_dayoのホームページ",
+        href: "https://kotosan-page.pages.dev/",
+        image: "",
+    },
+    {
+        label: "コメネズミのサイト",
+        href: "https://komenezumi.net/",
+        image: "http://komenezumi.net/banner/komenezumi.gif",
+    },
+    // {
+    //     label: "",
+    //     href: "",
+    //     image: "",
+    // },
+    // {
+    //     label: "",
+    //     href: "",
+    //     image: "",
+    // },
 ];
 
 export const links: LinkTable[] = [
