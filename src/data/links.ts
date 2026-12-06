@@ -119,7 +119,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "ATSERVER",
         href: "https://atserver186.jp/",
-        image: "",
+        image: "https://atserver186.jp/img/banner.png",
     },
     {
         label: "きつね.jp - さーふぉっくすの巣",
