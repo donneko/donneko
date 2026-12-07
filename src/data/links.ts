@@ -191,7 +191,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "Agepan.vbs",
         href: "https://agepa-n.xyz/",
-        image: "",
+        image: "/reciprocal-links/agepan-banner.gif",
         comment: "",
     },
     {
@@ -248,12 +248,12 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         image: "",
         comment: "",
     },
-    // {
-    //     label: "",
-    //     href: "",
-    //     image: "",
-    //     comment: "",
-    // },
+    {
+        label: "AYANE.HOME - 彩音の公式サイトです",
+        href: "https://ayane0857.net/",
+        image: "",
+        comment: "",
+    },
     // {
     //     label: "",
     //     href: "",
