@@ -5,6 +5,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         label: "まろん｡のポートフォリオ",
         href: "https://montblank.fun",
         image: "https://montblank.fun/banners/normal.png",
+        comment: "",
     },
     {
         label: "kbst0721",

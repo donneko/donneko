@@ -3,16 +3,19 @@ import type { ReciprocalLinkTable } from "../types/main.type.ts";
 
 interface Props extends ReciprocalLinkTable {}
 
-const { href, image, label } = Astro.props;
+const { href, image, label, comment } = Astro.props;
 ---
 
 <a href={href} class="reciprocal-link" target="_blank" rel="noreferrer">
-    {image ? <img src={image} class="reciprocal-link-banner" alt={label} /> : ""}
+    <span class="reciprocal-link-box">
+        {image ? <img src={image} class="reciprocal-link-banner" alt={label} /> : ""}
 
-    <span class="reciprocal-link-text">
-        <span class="reciprocal-link-name">{label}</span>
-        <span class="reciprocal-link-url">{new URL(href).host}</span>
+        <span class="reciprocal-link-text">
+            <span class="reciprocal-link-name">{label}</span>
+            <span class="reciprocal-link-url">{new URL(href).host}</span>
+        </span>
     </span>
+    {comment ? <span class="reciprocal-link-comment">{comment}</span> : ""}
 </a>
 
 <style>
@@ -22,13 +25,23 @@ const { href, image, label } = Astro.props;
         min-width: 0;
         max-width: 100%;
         display: flex;
+        flex-direction: column;
         width: auto;
         min-height: 3em;
-        gap: 0.5em;
-        align-items: center;
+        gap: 0.2em;
+        justify-content: center;
+        align-items: stretch;
         border: 2px #1b2894 solid;
         padding: 3px 3px;
         text-decoration: none;
+    }
+    .reciprocal-link-box {
+        display: flex;
+        min-width: 0;
+        width: 100%;
+        gap: 0.5em;
+        flex-direction: row;
+        align-items: center;
     }
     .reciprocal-link:hover {
         background-color: #1b289426;
@@ -61,11 +74,19 @@ const { href, image, label } = Astro.props;
     .reciprocal-link-url {
         font-size: 0.9em;
     }
+    .reciprocal-link-comment {
+        border-top: #1b2894 1.5px solid;
+        padding-top: 0.2em;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 0.8em;
+        line-height: 1.5;
+        color: #222222;
+    }
     @media (max-width: 700px) {
-        .reciprocal-link {
+        .reciprocal-link-box {
             flex-direction: column;
             align-items: baseline;
-            padding: 3px;
         }
         .reciprocal-link-banner {
             width: 100%;
