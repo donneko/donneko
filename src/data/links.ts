@@ -146,6 +146,56 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         href: "https://n0rdb4hnh0f.com/",
         image: "",
     },
+    {
+        label: "ぎがおにおん",
+        href: "https://gigaonion.com/",
+        image: "https://gigaonion.com/banner.png",
+    },
+    {
+        label: "Tettu0530 Portfolio",
+        href: "https://tettu.dev/",
+        image: "https://tettu.dev/images/avatar.png",
+    },
+    {
+        label: "Agepan.vbs",
+        href: "https://agepa-n.xyz/",
+        image: "",
+    },
+    {
+        label: "iMac G3のテックログ",
+        href: "https://imacg3.xblog.jp/",
+        image: "",
+    },
+    {
+        label: "y.yのポートフォリオ",
+        href: "https://y-dev.pages.dev/",
+        image: "",
+    },
+    {
+        label: "Aki's Portfolio",
+        href: "https://aki.sh/",
+        image: "https://aki.sh/banner.png",
+    },
+    {
+        label: "Np's pages",
+        href: "https://negapainter.work/",
+        image: "",
+    },
+    {
+        label: "こうちゃん50da4のWebサイト",
+        href: "https://kouchan50da4.f5.si/",
+        image: "",
+    },
+    // {
+    //     label: "",
+    //     href: "",
+    //     image: "",
+    // },
+    // {
+    //     label: "",
+    //     href: "",
+    //     image: "",
+    // },
     // {
     //     label: "",
     //     href: "",
