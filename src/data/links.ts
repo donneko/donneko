@@ -236,6 +236,24 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         image: "",
         comment: "",
     },
+    {
+        label: "Shotaro Nakamura / nakasyou",
+        href: "https://nakasyou.how/",
+        image: "",
+        comment: "",
+    },
+    {
+        label: "自己紹介 | modern-sys.dev",
+        href: "https://modern-sys.dev/",
+        image: "",
+        comment: "",
+    },
+    // {
+    //     label: "",
+    //     href: "",
+    //     image: "",
+    //     comment: "",
+    // },
     // {
     //     label: "",
     //     href: "",
