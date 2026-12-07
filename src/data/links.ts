@@ -169,7 +169,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "y.yのポートフォリオ",
         href: "https://y-dev.pages.dev/",
-        image: "",
+        image: "/reciprocal-links/y-dev-icon.jpeg",
     },
     {
         label: "Aki's Portfolio",
