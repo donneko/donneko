@@ -271,6 +271,12 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         image: "https://www.yuito-it.jp/img/banner/yuitopia_200x40.gif",
         comment: "",
     },
+    {
+        label: "wsn0672",
+        href: "https://wsn0672.jp/",
+        image: "",
+        comment: "",
+    },
     // {確認中
     //     label: "すてさん どっと でぶ",
     //     href: "https://stesan.dev/",
@@ -422,6 +428,48 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     //     comment: "",
     // },
     //     {確認中
+    //     label: "ただのサメ | 公式サイト",
+    //     href: "https://tadanosame.com/",
+    //     image: "",
+    //     comment: "",
+    // },
+    // {確認中
+    //     label: "塩辛氏HP",
+    //     href: "https://www.4i0.net/",
+    //     image: "",
+    //     comment: "",
+    // },
+    //         {確認中
+    //     label: "tatsu_os",
+    //     href: "https://profile.tatsut.jp/",
+    //     image: "",
+    //     comment: "",
+    // },
+    // {確認中
+    //     label: "あどたんのホームページ",
+    //     href: "https://adotann.me/",
+    //     image: "",
+    //     comment: "",
+    // },
+    //         {確認中
+    //     label: "Home | LinkServer",
+    //     href: "https://linkserver.jp/",
+    //     image: "",
+    //     comment: "",
+    // },
+    // {確認中
+    //     label: "Home | minto",
+    //     href: "https://m1ntooo.com/",
+    //     image: "https://m1ntooo.com/Banner/m1ntooo.png",
+    //     comment: "",
+    // },
+    // {確認中
+    //     label: "Yahari. | Portfolio",
+    //     href: "https://ya-hari.skyia.jp/",
+    //     image: "",
+    //     comment: "",
+    // },
+    // {確認中
     //     label: "",
     //     href: "",
     //     image: "",
