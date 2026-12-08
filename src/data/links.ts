@@ -100,8 +100,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "Jüw's Portfolio",
         href: "https://juw.pages.dev/",
-
-        image: "",
+        image: "https://juw.pages.dev/imgs/banner-big.png",
         comment: "",
     },
     {
@@ -197,7 +196,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "iMac G3のテックログ",
         href: "https://imacg3.xblog.jp/",
-        image: "",
+        image: "/reciprocal-links/imacg3-icon.jpeg",
         comment: "",
     },
     {
@@ -233,7 +232,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "imoutoid informal archive",
         href: "https://www.imoutoid.net",
-        image: "",
+        image: "https://yusei193.github.io/imoutoid-audio/links/banner.png",
         comment: "",
     },
     {
@@ -251,15 +250,27 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "AYANE.HOME - 彩音の公式サイトです",
         href: "https://ayane0857.net/",
+        image: "https://file.ayane0857.net/artworks/banner-7-4.png",
+        comment: "",
+    },
+    {
+        label: "t3tra's website",
+        href: "https://t3tra.dev/",
         image: "",
         comment: "",
     },
-    // {
-    //     label: "",
-    //     href: "",
-    //     image: "",
-    //     comment: "",
-    // },
+    {
+        label: "ななしぃ",
+        href: "https://nanasi-rasi.net/",
+        image: "",
+        comment: "",
+    },
+    {
+        label: "あかつきゆいと / yuitopia",
+        href: "https://www.yuito-it.jp/",
+        image: "https://www.yuito-it.jp/img/banner/yuitopia_200x40.gif",
+        comment: "",
+    },
     // {
     //     label: "",
     //     href: "",
