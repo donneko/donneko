@@ -262,7 +262,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "ななしぃ",
         href: "https://nanasi-rasi.net/",
-        image: "",
+        image: "https://nanasi-rasi.net/favicon.ico",
         comment: "",
     },
     {
