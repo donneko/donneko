@@ -483,6 +483,15 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     // },
 ];
 
+export const oneWayLink:ReciprocalLinkTable[] = [
+    // {
+    //     label: "",
+    //     href: "",
+    //     image: "",
+    //     comment: "",
+    // },
+]
+
 export const links: LinkTable[] = [
     {
         href: "/about/",
@@ -525,5 +534,11 @@ export const links: LinkTable[] = [
         label: "misskey",
         external: true,
         description: "ツイッターとは別の楽しさがある",
+    },
+    {
+        href: "https://steamcommunity.com/profiles/76561199120480949/",
+        label: "steam",
+        external: true,
+        description: "ゲームとか",
     },
 ];
