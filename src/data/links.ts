@@ -274,8 +274,27 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "wsn0672",
         href: "https://wsn0672.jp/",
-        image: "",
+        image: "/reciprocal-links/wsn0672-icon.png",
         comment: "",
+    },
+    {
+        label: "しりとるのホームページ",
+        href: "https://shiritoru.com/",
+        image: "/reciprocal-links/shiritoru-banner.png",
+        comment: "",
+    },
+    {
+        label: "Halogen.work",
+        href: "https://halogen.work/",
+        image: "/reciprocal-links/halogen-icon.jpg",
+        comment: "はろげんのプロフィールサイトです。",
+    },
+    {
+        label: "りょうたぐ/ryoutag.",
+        href: "https://ryoutag-profile.pages.dev/",
+        image: "/reciprocal-links/ryoutag-profile-pages-dev-icon.png",
+        comment:
+            "りょうたぐのプロフィールサイト。設計、制作、活動リンク、使用している道具を紹介しています。",
     },
 ];
 
@@ -334,35 +353,20 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         image: "/reciprocal-links/mak99-neocities-org-banner.gif",
         comment: "1990年代からやってきた平成レトロサイト！",
     },
-    {
-        label: "Halogen.work",
-        href: "https://halogen.work/",
-        image: "",
-        comment: "はろげんのプロフィールサイトです。",
-    },
+
     {
         label: "なつかしのインターネット★☆ ポータル ☆★",
         href: "https://crablike.net/",
         image: "",
         comment: "",
     },
-    {
-        label: "しりとるのホームページ",
-        href: "https://shiritoru.com/",
-        image: "/reciprocal-links/shiritoru-com-banner.jpg",
-        comment: "",
-    },
-    {
-        label: "りょうたぐ/ryoutag.",
-        href: "https://ryoutag-profile.pages.dev/",
-        image: "/reciprocal-links/ryoutag-profile-pages-dev-icon.png",
-        comment: "りょうたぐのプロフィールサイト。設計、制作、活動リンク、使用している道具を紹介しています。",
-    },
+
     {
         label: "osakana-echoosakana",
         href: "https://sakanadayo.f5.si/",
         image: "",
-        comment: "死にかけ限界よわよわDeveloper、osakana-echoosakana のポートフォリオ。作ったものと知人の紹介。",
+        comment:
+            "死にかけ限界よわよわDeveloper、osakana-echoosakana のポートフォリオ。作ったものと知人の紹介。",
     },
     {
         label: "みりん星のサイト",
@@ -398,13 +402,15 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "にししふぁくとりー",
         href: "https://www.nishishi.com/",
         image: "/reciprocal-links/www-nishishi-com-banner.png",
-        comment: "西村文宏の個人サイト。Windows用フリーソフト、フリーCGI、ウェブ制作の解説などを公開しています。",
+        comment:
+            "西村文宏の個人サイト。Windows用フリーソフト、フリーCGI、ウェブ制作の解説などを公開しています。",
     },
     {
         label: "!のウェブサイト",
         href: "https://bi.81.la/",
         image: "/reciprocal-links/bi-81-la-banner.gif",
-        comment: "「スーパー正男」のゲームを公開しています。特に自動正男が多く、信号機の写真集もあります。",
+        comment:
+            "「スーパー正男」のゲームを公開しています。特に自動正男が多く、信号機の写真集もあります。",
     },
     {
         label: "プログラミング書籍の館",
@@ -477,7 +483,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "ABATBeliever.net へようこそ！",
         href: "https://abatbeliever.net/",
         image: "/reciprocal-links/abatbeliever-net-banner.gif",
-        comment: "あびり【ABATBeliever】のホームページです。自作ソフトの配布からブログまで、ゆっくりしていってね。",
+        comment:
+            "あびり【ABATBeliever】のホームページです。自作ソフトの配布からブログまで、ゆっくりしていってね。",
     },
     {
         label: "7743号室のかりぐらし",
@@ -645,7 +652,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "なみぐる！",
         href: "https://www.namigroove.com/",
         image: "/reciprocal-links/www-namigroove-com-banner.png",
-        comment: "ずんだもんとR&Bを愛する、ボカロP兼サックスDJ「なみぐる」の公式サイト。楽曲提供・リミックス・CMなどのご依頼もこちらから。",
+        comment:
+            "ずんだもんとR&Bを愛する、ボカロP兼サックスDJ「なみぐる」の公式サイト。楽曲提供・リミックス・CMなどのご依頼もこちらから。",
     },
     {
         label: "blmsh.com",
@@ -675,7 +683,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "untitled-blue",
         href: "https://untitled.a0-ara1.jp/",
         image: "/reciprocal-links/untitled-a0-ara1-jp-banner.webp",
-        comment: "新居藍（Arai Ao）の一次創作作品展示サイト。小説投稿サイトに投稿している作品に加え、習作も公開しています",
+        comment:
+            "新居藍（Arai Ao）の一次創作作品展示サイト。小説投稿サイトに投稿している作品に加え、習作も公開しています",
     },
     {
         label: "BASE_copy",
@@ -747,7 +756,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "へーたろーのホームページ",
         href: "http://www.heiseireturns.com/",
         image: "/reciprocal-links/www-heiseireturns-com-banner.png",
-        comment: "へーたろーのホームページ。平成レトロな雰囲気と、古いゲーム機・パソコンでも楽しめるウェブサイトを目指しています。",
+        comment:
+            "へーたろーのホームページ。平成レトロな雰囲気と、古いゲーム機・パソコンでも楽しめるウェブサイトを目指しています。",
     },
     {
         label: "ミーキャット",
@@ -807,7 +817,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "AtelierHina / Home",
         href: "https://atelier-hina.vercel.app/",
         image: "",
-        comment: "AtelierHina — 宇佐美ひなの個人ホームページ。制作したもの、日々の記録、好きな作品。",
+        comment:
+            "AtelierHina — 宇佐美ひなの個人ホームページ。制作したもの、日々の記録、好きな作品。",
     },
     {
         label: "mimifuwa.cc",
@@ -867,7 +878,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "Cotton's website",
         href: "https://cotton7.me/",
         image: "",
-        comment: "電気通信大学の学生 cotton の個人サイト。競技プログラミングと個人開発、その途中で考えたことを書いています。",
+        comment:
+            "電気通信大学の学生 cotton の個人サイト。競技プログラミングと個人開発、その途中で考えたことを書いています。",
     },
     {
         label: "綿糸てせ",
@@ -927,7 +939,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "371tti.net",
         href: "https://371tti.net/",
         image: "/reciprocal-links/371tti-net-banner.gif",
-        comment: "コンピュータ大好きな人の個人サイト。ブログやちょっと癖のあるツールなどを公開しています。",
+        comment:
+            "コンピュータ大好きな人の個人サイト。ブログやちょっと癖のあるツールなどを公開しています。",
     },
     {
         label: "Yunai's website",
@@ -1083,7 +1096,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "ぬこぬこ | Profile",
         href: "https://nukonuko-profile.pages.dev/",
         image: "",
-        comment: "PC・スマホ・プログラミング言語に興味がある人。独学しながら作ったWebサービスとOSSを公開しています。",
+        comment:
+            "PC・スマホ・プログラミング言語に興味がある人。独学しながら作ったWebサービスとOSSを公開しています。",
     },
     {
         label: "0266st / 0168th — Trial-and-Error Engineer · EDM flea producer / DTMer",
@@ -1108,7 +1122,8 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         label: "DTT - Portfolio",
         href: "https://dttjp.com/",
         image: "",
-        comment: "高校生 DTT のポートフォリオ。制作物・使える技術・使っているデバイス・SNS をまとめています。",
+        comment:
+            "高校生 DTT のポートフォリオ。制作物・使える技術・使っているデバイス・SNS をまとめています。",
     },
     {
         label: "Gasukaku",
