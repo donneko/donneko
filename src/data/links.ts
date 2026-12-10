@@ -302,6 +302,12 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         image: "",
         comment: "",
     },
+    {
+        label: "ただのサメ | 公式サイト",
+        href: "https://tadanosame.com/",
+        image: "",
+        comment: "",
+    },
 ];
 
 export const oneWayLink: ReciprocalLinkTable[] = [
@@ -438,12 +444,7 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         image: "/reciprocal-links/tkmakwins15-tuzikaze-com-banner.png",
         comment: "",
     },
-    {
-        label: "ただのサメ | 公式サイト",
-        href: "https://tadanosame.com/",
-        image: "",
-        comment: "",
-    },
+
     {
         label: "塩辛氏HP",
         href: "https://www.4i0.net/",
