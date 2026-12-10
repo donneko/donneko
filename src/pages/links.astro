@@ -175,6 +175,13 @@ requestURL.search = new URLSearchParams({
                     </div>
                 </section>
             </Panel>
+            <Panel title="片道リンク" heading="h2">
+                <section class="reciprocal-link-section">
+                    <div class="reciprocal-links-box">
+                        {oneWayLink.map((table) => <RLink {...table} />)}
+                    </div>
+                </section>
+            </Panel>
         </div>
     </div>
 </Layout>
