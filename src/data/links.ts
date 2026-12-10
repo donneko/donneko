@@ -296,6 +296,12 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         comment:
             "りょうたぐのプロフィールサイト。設計、制作、活動リンク、使用している道具を紹介しています。",
     },
+    {
+        label: "しばかぶメモ",
+        href: "https://memo.shibadogcap.com/",
+        image: "",
+        comment: "",
+    },
 ];
 
 export const oneWayLink: ReciprocalLinkTable[] = [
@@ -317,12 +323,7 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         image: "/reciprocal-links/www-cyakigasi-net-banner.png",
         comment: "",
     },
-    {
-        label: "しばかぶメモ",
-        href: "https://memo.shibadogcap.com/",
-        image: "",
-        comment: "",
-    },
+
     {
         label: "☆彡 またたき",
         href: "https://matataki.net/",
