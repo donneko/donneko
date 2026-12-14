@@ -308,6 +308,19 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         image: "",
         comment: "",
     },
+    {
+        label: "okaits#7534",
+        href: "https://www.okaits7534.net/",
+        image: "",
+        comment: "okaits#7534のホームページです。自己紹介、各種連絡先などを掲載しています。",
+    },
+    {
+        label: "osakana-echoosakana",
+        href: "https://sakanadayo.f5.si/",
+        image: "https://gravatar.com/avatar/e7f7db0eab104fe15fceeb6c7fd3b1abce7f7aa6d7c907fc8d9d9f3577655e2a",
+        comment:
+            "死にかけ限界よわよわDeveloper、osakana-echoosakana のポートフォリオ。作ったものと知人の紹介。",
+    },
 ];
 
 export const oneWayLink: ReciprocalLinkTable[] = [
@@ -348,12 +361,7 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         image: "/reciprocal-links/www-mimekan-ju3d-net-banner.png",
         comment: "2026年のネットミームを、2002年の個人サイトから観測しています。",
     },
-    {
-        label: "okaits#7534",
-        href: "https://www.okaits7534.net/",
-        image: "",
-        comment: "okaits#7534のホームページです。自己紹介、各種連絡先などを掲載しています。",
-    },
+
     {
         label: "Makの部屋",
         href: "https://mak99.neocities.org/",
@@ -368,13 +376,6 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         comment: "",
     },
 
-    {
-        label: "osakana-echoosakana",
-        href: "https://sakanadayo.f5.si/",
-        image: "",
-        comment:
-            "死にかけ限界よわよわDeveloper、osakana-echoosakana のポートフォリオ。作ったものと知人の紹介。",
-    },
     {
         label: "みりん星のサイト",
         href: "https://mirin-homepage.vercel.app/",
