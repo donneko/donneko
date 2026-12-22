@@ -321,6 +321,18 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
         comment:
             "死にかけ限界よわよわDeveloper、osakana-echoosakana のポートフォリオ。作ったものと知人の紹介。",
     },
+    {
+        label: "あどたんのホームページ",
+        href: "https://adotann.me/",
+        image: "",
+        comment: "",
+    },
+    {
+        label: "Yahari. | Portfolio",
+        href: "https://ya-hari.skyia.jp/",
+        image: "",
+        comment: "",
+    },
 ];
 
 export const oneWayLink: ReciprocalLinkTable[] = [
@@ -458,12 +470,7 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         image: "",
         comment: "",
     },
-    {
-        label: "あどたんのホームページ",
-        href: "https://adotann.me/",
-        image: "",
-        comment: "",
-    },
+
     {
         label: "Home | LinkServer",
         href: "https://linkserver.jp/",
@@ -476,12 +483,7 @@ export const oneWayLink: ReciprocalLinkTable[] = [
         image: "/reciprocal-links/m1ntooo-banner.png",
         comment: "",
     },
-    {
-        label: "Yahari. | Portfolio",
-        href: "https://ya-hari.skyia.jp/",
-        image: "",
-        comment: "",
-    },
+
     {
         label: "ABATBeliever.net へようこそ！",
         href: "https://abatbeliever.net/",
