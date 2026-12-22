@@ -330,7 +330,7 @@ export const reciprocalLinks: ReciprocalLinkTable[] = [
     {
         label: "Yahari. | Portfolio",
         href: "https://ya-hari.skyia.jp/",
-        image: "",
+        image: "https://ya-hari.skyia.jp/Banner.png",
         comment: "",
     },
 ];
