@@ -9,9 +9,28 @@ import { news } from "../data/news.ts";
 <Layout title="ウェブサイト">
     <div class="page">
         <h1 class="page-title">私のホームページ</h1>
-        <div class="welcome" aria-label="アクセスありがとうございます">
-            <div class="welcome-content"><span>アクセス</span>ありがとうございます</div>
+        <div id="welcome" class="welcome" aria-label="アクセスありがとうございます">
+            <span class="welcome-content"><span>アクセス</span>ありがとうございます</span>
         </div>
+        <script is:inline>
+            // Netscape 7.1 でも解釈できる構文で、CSS アニメーション非対応時だけ動かす。
+            (function () {
+                var bar = document.getElementById("welcome");
+                var message = bar.getElementsByTagName("span")[0];
+                if (typeof message.style.animationName !== "undefined") return;
+
+                var start = new Date().getTime();
+                message.style.position = "relative";
+                function move() {
+                    var progress = ((new Date().getTime() - start) % 10000) / 10000;
+                    var width = message.offsetWidth;
+                    var left = (bar.offsetWidth + width * 2) * progress - width;
+                    message.style.left = Math.round(left) + "px";
+                }
+                move();
+                window.setInterval(move, 40);
+            })();
+        </script>
 
         <div class="intro-grid">
             <pre
@@ -108,25 +127,43 @@ import { news } from "../data/news.ts";
         gap: 18px;
         margin-bottom: 40px;
     }
+    .intro-grid .ascii-art {
+        float: left;
+        width: 48%;
+        font-size: 12px;
+        text-align: center;
+        padding-top: 55px;
+        min-height: 269px;
+    }
     .intro-grid :global(.panel) {
-        width: 100%;
-        margin: 0;
+        margin-left: 50%;
+    }
+    @supports (display: grid) {
+        .intro-grid .ascii-art {
+            float: none;
+            width: auto;
+            text-align: left;
+            padding-top: 0;
+            min-height: 230px;
+            font-size: clamp(10px, 1.5vw, 15px);
+        }
+        .intro-grid :global(.panel) {
+            margin-left: 0;
+        }
     }
     .ascii-art {
         display: grid;
         place-content: center;
         overflow: auto;
-        min-height: 230px;
         margin: 0;
         border: 1px solid #111;
         background: #fff;
         font-family: monospace;
-        font-size: clamp(10px, 1.5vw, 15px);
         line-height: 1.45;
     }
     .news-box {
         height: 15em;
-        overflow-y: auto;
+        overflow: auto;
     }
     .news-list {
         display: grid;

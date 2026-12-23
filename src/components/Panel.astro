@@ -10,9 +10,11 @@ const Element = tag ? tag : "section";
 const Heading = heading ? heading : "h2";
 ---
 
-<Element class="panel" data-category={category}>
-    <Heading class="panel-title">{title}</Heading>
-    <div class="panel-body"><slot /></div>
+<Element data-category={category}>
+    <div class="panel">
+        <Heading class="panel-title">{title}</Heading>
+        <div class="panel-body"><slot /></div>
+    </div>
 </Element>
 
 <style>
@@ -26,12 +28,13 @@ const Heading = heading ? heading : "h2";
     .panel-title {
         margin: 0;
         padding: 5px 10px;
-        background: linear-gradient(#141e6b, #2233bb 10%, #141e6b 90%);
+        background-color: #141e6b;
+        background-image: linear-gradient(#141e6b, #2233bb 10%, #141e6b 90%);
         color: #fff;
-        font-size: 1rem;
+        font-size: 1em;
         text-align: center;
     }
     .panel-body {
-        overflow-x: auto;
+        overflow: auto;
     }
 </style>

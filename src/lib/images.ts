@@ -26,50 +26,27 @@ export function socialImage(src?: string) {
     }
 }
 
-// 実測して効果が大きかった画像だけを対象にする。イラスト・画面はPNGを維持。
-const optimizedFormats = new Map<string, "png" | "webp">([
-    ["/works/onigiri-illustration/image-01.png", "png"],
-    ["/works/tyoi-server/image-01.png", "png"],
-    ["/works/r4line-portfolio/image-01.png", "webp"],
-    ["/works/blender-bottle-tutorial/image-01.png", "webp"],
-    ["/works/blender-bottle-tutorial/image-02.png", "webp"],
-    ["/works/blender-jam-jar-tutorial/image-01.png", "webp"],
-]);
-
-const variants = new Map<string, Promise<{ src: string; width: number }[]>>();
-
-export async function imageAttributes(src: string) {
+export async function pictureSources(src: string, maxWidth = 1600) {
     const image = publicImage(src);
-    const original = {
-        src: localUrl(src),
-        width: image?.metadata.width,
-        height: image?.metadata.height,
-    };
-    if (!image) return original;
-    const format = optimizedFormats.get(image.path);
-    if (!format) return original;
-
-    let pending = variants.get(image.path);
-    if (!pending) {
-        const maximum = Math.min(image.metadata.width, 1600);
-        const widths = [...new Set([160, 480, 960, maximum].filter((w) => w <= maximum))];
-        pending = Promise.all(
-            widths
-                .sort((a, b) => a - b)
-                .map(async (width) => {
-                    const result = await getImage({ src: image.metadata, width, format });
-                    return { src: result.src, width };
-                })
-        );
-        variants.set(image.path, pending);
+    if (!image) return;
+    const { metadata } = image;
+    // アニメーションを静止画に変換しない。
+    if (metadata.format === "gif") {
+        return { src: localUrl(src), width: metadata.width, height: metadata.height, sources: [] };
     }
-    const sources = await pending;
-    const fallback = sources.find(({ width }) => width >= 960) ?? sources[sources.length - 1];
+    const width = Math.min(maxWidth, metadata.width);
+    const widths = [160, 480, 960].filter((w) => w < width).concat(width);
+    const sources = await Promise.all(
+        (["avif", "webp"] as const).map(async (format) => {
+            const result = await getImage({ src: metadata, format, width, widths });
+            return { type: "image/" + format, srcset: result.srcSet.attribute || result.src };
+        })
+    );
+    const fallback = await getImage({ src: metadata, format: "gif", width: Math.min(width, 960) });
     return {
-        ...original,
         src: fallback.src,
-        width: fallback.width,
-        height: Math.round((image.metadata.height * fallback.width) / image.metadata.width),
-        srcset: sources.map(({ src, width }) => `${src} ${width}w`).join(", "),
+        width,
+        height: Math.round((metadata.height * width) / metadata.width),
+        sources,
     };
 }

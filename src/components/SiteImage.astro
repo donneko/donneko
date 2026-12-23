@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { pictureSources } from "../lib/images";
+import { localUrl } from "../lib/works";
+
+interface Props extends HTMLAttributes<"img"> {
+    src: string;
+    alt: string;
+    maxWidth?: number;
+}
+
+const { src, maxWidth, sizes = "100vw", ...attrs } = Astro.props;
+const picture = await pictureSources(src, maxWidth);
+// 旧ブラウザの HTTPS 接続警告を避け、外部画像は srcset 対応時のみ取得する。
+const external = /^(?:https?:)?\/\//i.test(src);
+---
+
+{
+    picture ? (
+        <picture>
+            {picture.sources.map((source) => (
+                <source {...source} sizes={sizes} />
+            ))}
+            <img src={picture.src} width={picture.width} height={picture.height} {...attrs} />
+        </picture>
+    ) : external ? (
+        <img srcset={src} {...attrs} />
+    ) : (
+        <img src={localUrl(src)} {...attrs} />
+    )
+}

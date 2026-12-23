@@ -1,4 +1,5 @@
 ---
+import SiteImage from "./SiteImage.astro";
 import type { ReciprocalLinkTable } from "../types/main.type.ts";
 
 interface Props extends ReciprocalLinkTable {}
@@ -8,7 +9,13 @@ const { href, image, label, comment } = Astro.props;
 
 <a href={href} class="reciprocal-link" target="_blank" rel="noreferrer">
     <span class="reciprocal-link-box">
-        {image ? <img src={image} class="reciprocal-link-banner" alt={label} /> : ""}
+        {
+            image ? (
+                <SiteImage maxWidth={400} src={image} class="reciprocal-link-banner" alt={label} />
+            ) : (
+                ""
+            )
+        }
 
         <span class="reciprocal-link-text">
             <span class="reciprocal-link-name">{label}</span>
@@ -24,7 +31,7 @@ const { href, image, label, comment } = Astro.props;
         flex: 1 1 auto;
         min-width: 0;
         max-width: 100%;
-        display: flex;
+        display: block;
         flex-direction: column;
         width: auto;
         min-height: 3em;
@@ -42,6 +49,11 @@ const { href, image, label, comment } = Astro.props;
         gap: 0.5em;
         flex-direction: row;
         align-items: center;
+    }
+    @supports (display: flex) {
+        .reciprocal-link {
+            display: flex;
+        }
     }
     .reciprocal-link:hover {
         background-color: #1b289426;

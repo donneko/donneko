@@ -1,0 +1,41 @@
+---
+import { ELEMENT_NODE, parse, walkSync } from "ultrahtml";
+import { decodeHTML } from "entities";
+import SiteImage from "./SiteImage.astro";
+import { publicImage } from "../lib/images";
+
+// URL 検査済みの Markdown 出力から画像だけを取り出す。本文やコード例は再シリアライズしない。
+const html = await Astro.slots.render("default");
+const parts: (string | { src: string; alt: string; title?: string })[] = [];
+let cursor = 0;
+if (html.includes("<img")) {
+    walkSync(parse(html), (node) => {
+        if (
+            node.type !== ELEMENT_NODE ||
+            node.name !== "img" ||
+            (node.parent.type === ELEMENT_NODE && node.parent.name === "picture")
+        )
+            return;
+        const src = decodeHTML(node.attributes.src || "");
+        if (!publicImage(src) && !/^(?:https?:)?\/\//i.test(src)) return;
+        const { start, end } = node.loc[0];
+        parts.push(html.slice(cursor, start), {
+            src,
+            alt: decodeHTML(node.attributes.alt || ""),
+            title: node.attributes.title ? decodeHTML(node.attributes.title) : undefined,
+        });
+        cursor = end;
+    });
+}
+parts.push(html.slice(cursor));
+---
+
+{
+    parts.map((part) =>
+        typeof part === "string" ? (
+            <Fragment set:html={part} />
+        ) : (
+            <SiteImage {...part} loading="lazy" sizes="(min-width: 1000px) 740px, 100vw" />
+        )
+    )
+}

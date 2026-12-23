@@ -42,6 +42,14 @@
 </script>
 
 <style>
+    /* dialog 自体を認識しないブラウザでは中身を隠す。 */
+    .work-lightbox-content {
+        display: none;
+    }
+    .work-lightbox[open] .work-lightbox-content {
+        display: block;
+    }
+
     .work-lightbox :focus-visible {
         outline: 2px solid #ff7a00;
         outline-offset: -3px;
@@ -57,7 +65,7 @@
         cursor: pointer;
     }
 
-    .work-lightbox {
+    .work-lightbox[open] {
         width: min(1200px, calc(100% - 24px));
         max-width: none;
         max-height: calc(100dvh - 24px);

@@ -1,6 +1,6 @@
 ---
 import { localUrl, type WorkMedia } from "../../lib/works";
-import { imageAttributes } from "../../lib/images";
+import SiteImage from "../SiteImage.astro";
 
 interface Props {
     media?: WorkMedia;
@@ -11,7 +11,6 @@ interface Props {
 
 const { media, title, eager = false, sizes = "(min-width: 1200px) 940px, 100vw" } = Astro.props;
 const alt = media?.alt || `${title}のプレビュー`;
-const attributes = media?.type === "image" ? await imageAttributes(media.src) : undefined;
 ---
 
 {
@@ -26,9 +25,9 @@ const attributes = media?.type === "image" ? await imageAttributes(media.src) : 
                     data-work-lightbox
                     aria-label={`${alt}を拡大（新しいタブでも開けます）`}
                 >
-                    <img
-                        {...attributes}
-                        sizes={attributes && "srcset" in attributes ? sizes : undefined}
+                    <SiteImage
+                        src={media.src}
+                        sizes={sizes}
                         alt={alt}
                         loading={eager ? "eager" : "lazy"}
                         fetchpriority={eager ? "high" : undefined}

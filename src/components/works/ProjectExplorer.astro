@@ -74,7 +74,8 @@ const { works } = Astro.props;
                 </p>
             </div>
         </section>
-        <section
+        <div
+            role="region"
             class="project-preview"
             id="work-preview"
             aria-labelledby="project-preview-heading"
@@ -90,7 +91,7 @@ const { works } = Astro.props;
                     )
                 }
             </div>
-        </section>
+        </div>
     </div>
     <p
         class="works-sr-only"
@@ -100,13 +101,15 @@ const { works } = Astro.props;
         aria-atomic="true"
     >
     </p>
-    {
-        works.map((work) => (
-            <template data-work-template={work.id}>
-                <ProjectPreview work={work} />
-            </template>
-        ))
-    }
+    <div hidden>
+        {
+            works.map((work) => (
+                <template data-work-template={work.id}>
+                    <ProjectPreview work={work} />
+                </template>
+            ))
+        }
+    </div>
 </section>
 
 <script>

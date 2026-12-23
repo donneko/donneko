@@ -1,4 +1,5 @@
 ---
+import SiteImage from "../components/SiteImage.astro";
 import Layout from "../layouts/Layout.astro";
 import Panel from "../components/Panel.astro";
 import ALink from "../components/link.astro";
@@ -22,9 +23,9 @@ const siteFields = [
     { id: "link-icon-url", label: "アイコン画像のURL", value: iconURL },
 ];
 const reciprocalLinksDemo: ReciprocalLinkTable[] = [
-    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../favicon.png" },
-    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../banner.png" },
-    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "../banner.png" },
+    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "/favicon.png" },
+    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "/banner.png" },
+    { label: "丼猫のウェブサイト", href: "https://www.donneko.net/", image: "/banner.png" },
     {
         label: "RΛLINE",
         href: "https://r4line.donneko.net/",
@@ -95,7 +96,7 @@ requestURL.search = new URLSearchParams({
                                 <div class="link-materials">
                                     <div class="link-preview">
                                         <figure class="site-banner">
-                                            <img
+                                            <SiteImage
                                                 class="site-banner-image"
                                                 src="/banner.png"
                                                 alt={`${siteName}のバナー`}
@@ -110,7 +111,7 @@ requestURL.search = new URLSearchParams({
                                             </figcaption>
                                         </figure>
                                         <figure class="site-banner">
-                                            <img
+                                            <SiteImage
                                                 class="site-banner-image"
                                                 src="/icon.png"
                                                 alt={`${siteName}のアイコン`}
@@ -142,8 +143,8 @@ requestURL.search = new URLSearchParams({
                                         value={bannerHTML}
                                         multiline
                                     />
-                                    <img
-                                        src={bannerURL}
+                                    <SiteImage
+                                        src="/banner.png"
                                         alt={siteName}
                                         width="200"
                                         height="40"
