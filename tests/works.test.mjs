@@ -164,7 +164,7 @@ test("共通OGP画像は配置された場合だけ使用し、最適化後も�
     assert.match(page, /srcset="[^"]+160w, [^"]+480w, [^"]+960w, [^"]+1600w"/);
     assert.match(page, /width="960" height="679"/);
     assert.match(page, /loading="eager" fetchpriority="high"/);
-    const imageSrc = page.match(/<img[^>]*src="([^"]+)"/)?.[1];
+    const imageSrc = page.match(/<a[^>]*data-work-lightbox[^>]*>\s*<img[^>]*src="([^"]+)"/)?.[1];
     assert.ok(imageSrc?.startsWith("/_astro/"));
     assert.ok(page.includes(`property="og:image" content="https://donneko.net${imageSrc}"`));
     assert.deepEqual(

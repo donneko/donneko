@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Panel from "../../components/Panel.astro";
+---
+
+<Layout title="その他" description="丼猫の鑑賞記録と読書記録。">
+    <div class="page">
+        <h1 class="page-title">その他</h1>
+        <Panel title="記録一覧">
+            <table class="data-table">
+                <tbody>
+                    <tr
+                        ><td><a href="/others/watchlog/">Watchlog</a></td><td
+                            >映画やアニメの鑑賞記録</td
+                        ></tr
+                    >
+                    <tr
+                        ><td><a href="/others/bookshelf/">Bookshelf</a></td><td
+                            >未読・読書中・読了の本の記録</td
+                        ></tr
+                    >
+                </tbody>
+            </table>
+        </Panel>
+    </div>
+</Layout>
