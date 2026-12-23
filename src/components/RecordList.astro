@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Panel from "./Panel.astro";
+import ImageLightbox from "./works/ImageLightbox.astro";
+import type { BookEntry, MediaEntry } from "../types/main.type.ts";
+import { localUrl } from "../lib/works";
+
+interface Props {
+    title: string;
+    description: string;
+    entries: MediaEntry[] | BookEntry[];
+}
+const statusLabels: Record<BookEntry["status"], string> = {
+    unread: "未読",
+    reading: "読書中",
+    completed: "読了",
+};
+const { title, description, entries } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+    <div class="page">
+        <h1 class="page-title">{title}</h1>
+        <Panel title={description}>
+            {
+                entries.length === 0 ? (
+                    <p>まだ記録はありません。</p>
+                ) : (
+                    <ul>
+                        {entries.map((entry) => (
+                            <li>
+                                {entry.image && (
+                                    <a href={localUrl(entry.image)} data-work-lightbox>
+                                        <img
+                                            src={localUrl(entry.image)}
+                                            alt={entry.title}
+                                            loading="lazy"
+                                        />
+                                    </a>
+                                )}
+                                <div>
+                                    <h3>{entry.title}</h3>
+                                    {"status" in entry && (
+                                        <div>読書状態：{statusLabels[entry.status]}</div>
+                                    )}
+                                    {entry.review && <p>{entry.review}</p>}
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                )
+            }
+        </Panel>
+        <p><a href="/others/">その他に戻る</a></p>
+    </div>
+    {entries.some((entry) => entry.image) && <ImageLightbox />}
+</Layout>
+
+<script>
+    for (const image of document.querySelectorAll<HTMLImageElement>("a[data-work-lightbox] img")) {
+        const hide = () => image.closest("a")?.remove();
+        image.addEventListener("error", hide);
+        if (image.complete && !image.naturalWidth) hide();
+    }
+</script>
+
+<style>
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1em;
+        padding: 0.75em;
+        overflow-wrap: anywhere;
+    }
+    li + li {
+        border-top: 1px solid #111;
+    }
+    li:nth-child(even) {
+        background: #f4f6ff;
+    }
+    li a {
+        flex: 0 0 min(25%, 120px);
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    h3 {
+        margin: 0;
+        font-size: 1rem;
+    }
+    li p {
+        margin: 0.5em 0 0;
+        white-space: pre-wrap;
+    }
+    :global(.panel-body) > p {
+        margin: 1em;
+    }
+</style>

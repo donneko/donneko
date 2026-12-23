@@ -1,0 +1,176 @@
+---
+import Panel from "./Panel.astro";
+import { cognitive } from "../data/cognitive.ts";
+
+const results = [...cognitive].sort((a, b) => b.date.localeCompare(a.date));
+const indices = [
+    ["fsiq", "全検査IQ", "検査から算出される全般的な知的能力の指標。"],
+    ["vci", "言語理解", "言語による理解、知識、推論などの能力。"],
+    ["pri", "知覚推理", "視覚情報を分析し、非言語的に推論する能力。"],
+    ["wmi", "ワーキングメモリー", "情報を一時的に保持しながら処理する能力。"],
+    ["psi", "処理速度", "単純な視覚情報を素早く正確に処理する能力。"],
+] as const;
+---
+
+<div id="cognitive-profile">
+    <Panel title="認知特性">
+        <div class="profile">
+            {
+                results.length === 0 ? (
+                    <p>まだ検査結果はありません。</p>
+                ) : (
+                    <>
+                        <label>
+                            検査結果
+                            <select>
+                                {results.map(({ date, test }) => (
+                                    <option>
+                                        {date}（{test}）
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                        <div aria-live="polite">
+                            {results.map((scores, index) => (
+                                <table class="data-table" hidden={index !== 0}>
+                                    <thead>
+                                        <tr>
+                                            <th>指標</th>
+                                            <th>得点</th>
+                                            <th>
+                                                <div class="scale">
+                                                    <span>0</span>
+                                                    <span>平均 100</span>
+                                                    <span>200</span>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {indices.map(([key, label]) => (
+                                            <tr>
+                                                <td>{label}</td>
+                                                <td>{scores[key] ?? "—"}</td>
+                                                <td>
+                                                    {scores[key] !== null && (
+                                                        <div class="track" aria-hidden="true">
+                                                            <div
+                                                                style={{
+                                                                    width: `${scores[key] / 2}%`,
+                                                                }}
+                                                            />
+                                                        </div>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            ))}
+                        </div>
+                        <h3>注意書き</h3>
+                        <p>
+                            得点は検査時点の測定結果であり、個人の能力全体を示すものではありません。WAIS-IVとWISC-IVは異なる検査のため、得点差をそのまま能力の変化とはみなせません。
+                        </p>
+                    </>
+                )
+            }
+            <h3>各項目の説明</h3>
+            <dl>
+                {
+                    indices.map(([, label, description]) => (
+                        <>
+                            <dt>{label}:</dt>
+                            <dd>{description}</dd>
+                        </>
+                    ))
+                }
+            </dl>
+        </div>
+    </Panel>
+</div>
+
+<script>
+    const profile = document.querySelector("#cognitive-profile");
+    const select = profile?.querySelector("select");
+    if (profile && select) {
+        const tables = profile.querySelectorAll("table");
+        const showSelected = () => {
+            tables.forEach((table, index) => {
+                table.hidden = index !== select.selectedIndex;
+            });
+        };
+        select.addEventListener("change", showSelected);
+        showSelected();
+    }
+</script>
+
+<style>
+    .profile {
+        padding: 0.75em;
+        overflow-wrap: anywhere;
+    }
+    select {
+        max-width: 100%;
+        margin: 0 0 1em 0.5em;
+        font: inherit;
+    }
+    th:last-child {
+        width: 100%;
+    }
+    th,
+    td {
+        white-space: nowrap;
+        text-align: center;
+    }
+    .scale {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        font-size: 0.85em;
+    }
+    .scale span:first-child {
+        text-align: left;
+    }
+    .scale span:last-child {
+        text-align: right;
+    }
+    .track {
+        position: relative;
+        background: #ddd;
+        height: 1em;
+        margin: 0.25em 0;
+    }
+    .track::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -0.2em;
+        bottom: -0.2em;
+        border-left: 2px solid #111;
+    }
+    .track div {
+        height: 100%;
+        background: #536ed0;
+    }
+    h3 {
+        margin-bottom: 5px;
+        margin-top: 25px;
+    }
+    p,
+    dl {
+        margin: 0;
+        border: #111 1px solid;
+        padding: 5px 0.5em;
+        margin-bottom: 1em;
+    }
+    table {
+        margin-bottom: 1em;
+    }
+    dt {
+        margin-top: 1em;
+        font-weight: bold;
+    }
+    dd {
+        margin-left: 1em;
+    }
+</style>

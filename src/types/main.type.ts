@@ -27,3 +27,23 @@ export interface Project {
     description: string;
     links?: Link[];
 }
+
+export interface MediaEntry {
+    title: string;
+    image?: `/${string}`;
+    review?: string;
+}
+
+export interface BookEntry extends MediaEntry {
+    status: "unread" | "reading" | "completed";
+}
+
+export interface CognitiveResult {
+    test: "WAIS-IV" | "WISC-IV";
+    date: `${number}-${number}-${number}`;
+    fsiq: number | null;
+    vci: number | null;
+    pri: number | null;
+    wmi: number | null;
+    psi: number | null;
+}

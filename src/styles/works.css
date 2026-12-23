@@ -139,8 +139,7 @@
     margin: 15px 0 10px;
 }
 
-.work-filters button,
-.work-lightbox button {
+.work-filters button {
     border: 2px outset #ddd;
     padding: 7px 12px;
     background: #eee;
@@ -425,54 +424,9 @@
     padding-top: 20px;
 }
 
-.works-page :focus-visible:not(.markdown-body *),
-.work-lightbox :focus-visible {
+.works-page :focus-visible:not(.markdown-body *) {
     outline: 2px solid #ff7a00;
     outline-offset: -3px;
-}
-
-.work-lightbox {
-    width: min(1200px, calc(100% - 24px));
-    max-width: none;
-    max-height: calc(100dvh - 24px);
-    border: 2px solid #111;
-    padding: 0;
-    background: #fff;
-    color: #101010;
-    overflow-wrap: anywhere;
-}
-
-.work-lightbox::backdrop {
-    background: rgb(16 17 63 / 80%);
-}
-
-.work-lightbox-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 8px 12px;
-    background: #141e6b;
-    color: #fff;
-}
-
-.work-lightbox h2 {
-    margin: 0;
-    font-size: 1rem;
-}
-
-.work-lightbox img {
-    display: block;
-    width: 100%;
-    height: min(76dvh, 900px);
-    object-fit: contain;
-    background: #eee;
-}
-
-.work-lightbox p {
-    margin: 0;
-    padding: 8px 12px;
-    font-size: 0.85rem;
 }
 
 .works-sr-only {
