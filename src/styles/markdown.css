@@ -40,7 +40,7 @@
 
 .markdown-body pre {
     max-width: 100%;
-    overflow-x: auto;
+    overflow: auto;
     border: 1px solid #777;
     padding: 16px;
     font-size: 0.9rem;
@@ -65,7 +65,7 @@
 
 .markdown-body .markdown-table-scroll {
     max-width: 100%;
-    overflow-x: auto;
+    overflow: auto;
     margin: 24px 0;
 }
 

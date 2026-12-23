@@ -1,6 +1,6 @@
 ---
 import { workThumbnail, type Work } from "../../lib/works";
-import { imageAttributes } from "../../lib/images";
+import SiteImage from "../SiteImage.astro";
 
 interface Props {
     work: Work;
@@ -11,20 +11,18 @@ interface Props {
 const { work, decorative = false, eager = false } = Astro.props;
 const thumbnail = workThumbnail(work);
 const isVideo = work.data.gallery.some(({ type }) => type === "video");
-const attributes = thumbnail ? await imageAttributes(thumbnail.src) : undefined;
 ---
 
 <span class="work-thumbnail">
     {
         thumbnail ? (
-            <img
-                {...attributes}
+            <SiteImage
+                src={thumbnail.src}
+                maxWidth={decorative ? 160 : 960}
                 sizes={
-                    attributes && "srcset" in attributes
-                        ? decorative
-                            ? "(min-width: 1000px) 64px, 76px"
-                            : "(min-width: 1280px) 560px, (min-width: 700px) 50vw, calc(100vw - 40px)"
-                        : undefined
+                    decorative
+                        ? "76px"
+                        : "(min-width: 1280px) 560px, (min-width: 700px) 50vw, 100vw"
                 }
                 alt={decorative ? "" : thumbnail.alt || `${work.data.title}のプレビュー`}
                 loading={eager ? "eager" : "lazy"}

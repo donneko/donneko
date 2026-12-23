@@ -1,7 +1,8 @@
 ---
 import Navigation from "../components/nav.astro";
 import "../styles/global.css";
-import { imageAttributes, socialImage } from "../lib/images";
+import { localUrl } from "../lib/works";
+import { socialImage } from "../lib/images";
 
 interface Props {
     title: string;
@@ -24,8 +25,7 @@ const pageTitle = title ? `${title} | 丼猫のウェブサイト` : "丼猫の�
 const canonicalURL = new URL(`${Astro.url.pathname.replace(/\/+$/, "")}/`, Astro.site);
 const pageImage = socialImage(ogImage);
 const shareImage = pageImage ?? socialImage("/ogp/default.png");
-const shareAttributes = shareImage ? await imageAttributes(shareImage.path) : undefined;
-const shareImageURL = shareAttributes ? new URL(shareAttributes.src, Astro.site).href : undefined;
+const shareImageURL = shareImage ? new URL(localUrl(shareImage.path), Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -55,8 +55,8 @@ const shareImageURL = shareAttributes ? new URL(shareAttributes.src, Astro.site)
                     {shareImageURL && shareImage && (
                         <>
                             <meta property="og:image" content={shareImageURL} />
-                            <meta property="og:image:width" content={shareAttributes?.width} />
-                            <meta property="og:image:height" content={shareAttributes?.height} />
+                            <meta property="og:image:width" content={shareImage.metadata.width} />
+                            <meta property="og:image:height" content={shareImage.metadata.height} />
                             <meta
                                 property="og:image:alt"
                                 content={pageImage ? ogImageAlt || pageTitle : "丼猫のウェブサイト"}
@@ -73,7 +73,7 @@ const shareImageURL = shareAttributes ? new URL(shareAttributes.src, Astro.site)
     <body>
         <div class="site-shell">
             <Navigation />
-            <main class="site-content"><slot /></main>
+            <div class="site-content"><main><slot /></main></div>
         </div>
     </body>
 </html>
@@ -96,11 +96,26 @@ const shareImageURL = shareAttributes ? new URL(shareAttributes.src, Astro.site)
     .site-content {
         flex-grow: 1;
         min-width: 0;
-        padding: clamp(20px, 4vw, 48px);
-        background-image: url("../assets/tana.svg");
-        background-size: 15px;
+        margin-left: 197px;
+        padding: 28px;
+
+        /* background-size 非対応でも原寸で繰り返せるタイル。 */
+        background-image: url("../assets/tana.gif?no-inline");
     }
 
+    @supports (background-size: 15px) {
+        .site-content {
+            background-image: url("../assets/tana.svg");
+            background-size: 15px;
+        }
+    }
+
+    @supports (display: flex) {
+        .site-content {
+            margin-left: 0;
+            padding: clamp(20px, 4vw, 48px);
+        }
+    }
     @media (max-width: 700px) {
         .site-shell {
             flex-direction: column;

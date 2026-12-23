@@ -1,4 +1,5 @@
 ---
+import SiteImage from "./SiteImage.astro";
 import Layout from "../layouts/Layout.astro";
 import Panel from "./Panel.astro";
 import ImageLightbox from "./works/ImageLightbox.astro";
@@ -31,8 +32,10 @@ const { title, description, entries } = Astro.props;
                             <li>
                                 {entry.image && (
                                     <a href={localUrl(entry.image)} data-work-lightbox>
-                                        <img
-                                            src={localUrl(entry.image)}
+                                        <SiteImage
+                                            src={entry.image}
+                                            maxWidth={240}
+                                            sizes="120px"
                                             alt={entry.title}
                                             loading="lazy"
                                         />
@@ -84,6 +87,8 @@ const { title, description, entries } = Astro.props;
         background: #f4f6ff;
     }
     li a {
+        display: block;
+        max-width: 120px;
         flex: 0 0 min(25%, 120px);
     }
     img {

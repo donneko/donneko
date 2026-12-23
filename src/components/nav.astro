@@ -1,4 +1,5 @@
 ---
+import SiteImage from "./SiteImage.astro";
 const pathname = Astro.url.pathname;
 const links = [
     { href: "/", label: "トップページ", color: "#ffff11" },
@@ -20,11 +21,7 @@ const links = [
                     const current = href === "/" ? pathname === href : pathname.startsWith(href);
                     return (
                         <li>
-                            <span
-                                class="marker"
-                                style={`--marker-color: ${color}`}
-                                aria-hidden="true"
-                            >
+                            <span class="marker" style={`color: ${color}`} aria-hidden="true">
                                 ■
                             </span>
                             <a href={href} aria-current={current ? "page" : undefined}>
@@ -37,30 +34,29 @@ const links = [
         </ul>
     </nav>
     <div class="navigation-other">
-        <img
+        <SiteImage
             class="navigation-counter"
             src="https://count.getloli.com/@site-donneko.net?theme=booru-jaypee&padding=4&offset=-20&align=top&scale=1.0&pixelated=1&darkmode=0&prefix=0"
-            alt="site-donneko.net"
+            alt=""
         />
     </div>
 </div>
 
 <style>
     .navigation {
-        width: clamp(150px, 20vw, 200px);
+        float: left;
+        width: 160px;
+        min-height: 560px;
         flex-shrink: 0;
         position: sticky;
         top: 0;
         align-self: start;
-        min-height: 100vh;
         padding: 28px 16px;
         border-right: 5px ridge #777;
         background: #afcfff;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-    }
-    .navigation-link {
     }
     .navigation ul {
         display: flex;
@@ -71,13 +67,14 @@ const links = [
         list-style: none;
     }
     .navigation li {
+        margin-bottom: 22px;
         display: grid;
         grid-template-columns: 20px 1fr;
         align-items: baseline;
         gap: 6px;
     }
     .navigation .marker {
-        color: var(--marker-color);
+        margin-right: 6px;
         text-shadow: 1px 1px #333;
     }
     .navigation a[aria-current="page"] {
@@ -95,6 +92,19 @@ const links = [
     .navigation-counter {
         width: 100%;
         max-height: 7em;
+    }
+    @supports (display: flex) {
+        .navigation {
+            float: none;
+            min-height: 100vh;
+            width: clamp(150px, 20vw, 200px);
+        }
+        .navigation li {
+            margin-bottom: 0;
+        }
+        .navigation .marker {
+            margin-right: 0;
+        }
     }
     @media (max-width: 700px) {
         .navigation {

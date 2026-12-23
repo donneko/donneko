@@ -10,7 +10,9 @@ export default defineConfig({
     trailingSlash: "always",
     integrations: [sitemap()],
     image: {
-        service: sharpImageService({ webp: { lossless: true } }),
+        // public 内の自サイトの SVG バナーも GIF に変換する。
+        dangerouslyProcessSVG: true,
+        service: sharpImageService({ avif: { effort: 2 } }),
     },
     markdown: {
         processor: satteri({

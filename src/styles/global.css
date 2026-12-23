@@ -6,7 +6,7 @@
     font-display: swap;
 }
 
-:root {
+html {
     font-family: "JF-Dot", "MS PGothic", "Yu Gothic", sans-serif;
     line-height: 1.5em;
     font-size: 0.97em;
@@ -14,13 +14,11 @@
     color: #101010;
     background: #ffffd8;
     font-synthesis: none;
+    min-width: 280px;
 }
 
 * {
     box-sizing: border-box;
-}
-html {
-    min-width: 280px;
 }
 
 body {
@@ -78,4 +76,33 @@ a:focus-visible {
     .data-table td {
         padding: 6px;
     }
+}
+
+/* HTML5 要素の既定スタイルを持たないブラウザでも段落を分ける。 */
+main,
+nav,
+header,
+footer,
+section,
+article,
+aside,
+figure,
+figcaption,
+details {
+    display: block;
+}
+img {
+    max-width: 100%;
+    border: 0;
+}
+picture {
+    display: contents;
+}
+[hidden] {
+    display: none !important;
+}
+h1,
+h2,
+h3 {
+    line-height: 1.35;
 }

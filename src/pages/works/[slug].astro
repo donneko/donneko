@@ -1,4 +1,5 @@
 ---
+import MarkdownContent from "../../components/MarkdownContent.astro";
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import WorkLayout from "../../layouts/WorkLayout.astro";
@@ -48,7 +49,7 @@ const thumbnail = workThumbnail(work);
             >{title}</span
         >
     </nav>
-    <article class="work-detail">
+    <div class="work-detail" role="article">
         <header class="work-detail-header">
             <p class="work-eyebrow">{workCategoryLabel(work)}{year ? ` / ${year}年` : ""}</p>
             <h1>{title}</h1>
@@ -94,7 +95,7 @@ const thumbnail = workThumbnail(work);
             {
                 hasBody && (
                     <div class="markdown-body">
-                        <Content />
+                        <MarkdownContent><Content /></MarkdownContent>
                     </div>
                 )
             }
@@ -135,5 +136,5 @@ const thumbnail = workThumbnail(work);
             }
             <footer class="work-detail-footer"><a href={worksUrl()}>← Works一覧へ戻る</a></footer>
         </div>
-    </article>
+    </div>
 </WorkLayout>
