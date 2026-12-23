@@ -5,10 +5,11 @@ interface Props {
 
 const { type } = Astro.props;
 
-const imgPath = {
-    warning: "/warning-icon.png",
-    info: "/info-icon.png",
-}[type];
+const data = {
+    warning: "/info-icons/warning-icon.png",
+    info: "/info-icons/info-icon.png",
+}
+const imgPath:string = data[type];
 ---
 
 <div class="info-box">

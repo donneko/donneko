@@ -1,5 +1,16 @@
+@font-face {
+    font-family: "JF-Dot";
+    src: url("/fonts/JF-Dot-Kappa20-0213.ttf") format("truetype");
+
+    font-weight: normal;
+    font-display: swap;
+}
+
 :root {
-    font-family: "MS PGothic", "Yu Gothic", sans-serif;
+    font-family: "JF-Dot", "MS PGothic", "Yu Gothic", sans-serif;
+    line-height: 1.5em;
+    font-size: 0.97em;
+
     color: #101010;
     background: #ffffd8;
     font-synthesis: none;
@@ -11,6 +22,7 @@
 html {
     min-width: 280px;
 }
+
 body {
     min-height: 100vh;
     margin: 0;

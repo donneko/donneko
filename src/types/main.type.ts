@@ -10,7 +10,8 @@ export interface LinkTable extends Link {
 export interface ReciprocalLinkTable {
     label: string;
     href: string;
-    image: string;
+    image: string | null;
+    comment?: string;
 }
 
 export interface ProjectMedia {
